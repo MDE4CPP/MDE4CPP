@@ -4,7 +4,7 @@
   <eAnnotations source="http://www.eclipse.org/uml2/2.0.0/UML">
     <details key="originalName" value="UML"/>
   </eAnnotations>
-  <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+  <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
     <details key="eclipseURI" value="pathmap://UML_METAMODELS/UML.metamodel.uml"/>
   </eAnnotations>
   <eClassifiers xsi:type="ecore:EClass" name="Activity" eSuperTypes="#//Behavior">
@@ -381,12 +381,12 @@
       <eAnnotations source="http://www.eclipse.org/uml2/2.0.0/UML">
         <details key="originalName" value="superClass"/>
       </eAnnotations>
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="std::shared_ptr&lt;Bag&lt;uml::Class>> superClass(new Bag&lt;uml::Class> () );&#x9;&#xA;&#x9;&#xA;    std::shared_ptr&lt;Bag&lt;uml::Classifier>> classifierList = getGenerals();&#x9;&#xA;    for (const std::shared_ptr&lt;Classifier>&amp; c : *classifierList)&#x9;&#xA;    {&#x9;&#xA;    &#x9;std::shared_ptr&lt;uml::Class> cl = std::dynamic_pointer_cast&lt;uml::Class>(c);&#xA;        if(cl)&#xA;        {&#xA;            superClass->push_back(cl);&#xA;        }&#x9;&#xA;    }&#x9;&#xA;    return superClass;"/>
       </eAnnotations>
     </eOperations>
     <eOperations name="getAllOperations" ordered="false" upperBound="-1" eType="#//Operation">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="std::shared_ptr&lt;Bag&lt;uml::Operation>> allOperations(new Bag&lt;uml::Operation>());&#xA;const std::shared_ptr&lt;Bag&lt;uml::Operation>>&amp; ownedOperations = this->getOwnedOperation();&#xA;&#xA;allOperations->insert(allOperations->end(), ownedOperations->begin(), ownedOperations->end());&#xA;&#xA;std::shared_ptr&lt;Bag&lt;uml::Classifier>> superTypes = this->getGeneral();&#xA;&#xA;for (const std::shared_ptr&lt;Classifier>&amp; superType : *superTypes)&#x9;&#xA;{&#x9;&#xA;&#x9;std::shared_ptr&lt;Bag&lt;uml::Operation>> superTypeOperations = superType->getAllOperations();&#xA;&#x9;allOperations->insert(allOperations->end(), superTypeOperations->begin(), superTypeOperations->end());&#xA;}&#xA;&#xA;return allOperations;"/>
       </eAnnotations>
     </eOperations>
@@ -431,13 +431,13 @@
         <details key="documentation" value="The superclasses of a Class, derived from its Generalizations.&#xA;&lt;p>From package UML::StructuredClassifiers.&lt;/p>"/>
       </eAnnotations>
       <eAnnotations source="redefines" references="#//Classifier/general"/>
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="suppressConstRefReturn"/>
       </eAnnotations>
     </eStructuralFeatures>
     <eStructuralFeatures xsi:type="ecore:EReference" name="ownedAttribute" upperBound="-1"
         eType="#//Property" containment="true" eOpposite="#//Property/class">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="getterName" value="getClass_OwnedAttribute"/>
         <details key="suppressConstRefReturn"/>
       </eAnnotations>
@@ -545,7 +545,7 @@
         <eAnnotations source="redefines" references="#//ParameterableElement/templateParameter"/>
       </contents>
     </eAnnotations>
-    <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+    <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
       <details key="implIncludes" value="#include &quot;uml/BehavioredClassifier.hpp&quot;&#xA;#include &quot;uml/InterfaceRealization.hpp&quot;&#xA;#include &quot;uml/Interface.hpp&quot;&#xA;#include &quot;uml/Usage.hpp&quot;&#xA;#include &quot;uml/Class.hpp&quot;"/>
     </eAnnotations>
     <eAnnotations source="constraints">
@@ -630,7 +630,7 @@
       <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
         <details key="documentation" value="Retrieves all the attributes of this classifier, including those inherited from its parents."/>
       </eAnnotations>
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="    std::shared_ptr&lt;Bag&lt;uml::Property>> allAttributes(new Bag&lt;uml::Property>());&#xA;&#xA;    const std::shared_ptr&lt;Bag&lt;uml::Property>>&amp; attributes = this->getAttribute();&#xA;    allAttributes->insert(allAttributes->end(), attributes->begin(), attributes->end());&#xA;&#xA;    std::shared_ptr&lt;Bag&lt;Classifier>> classList = this->getGenerals();&#xA;    for (const std::shared_ptr&lt;Classifier>&amp; c : *classList)&#xA;    {&#xA;        std::shared_ptr&lt;Bag&lt;Property>> attributesOfClass = c->getAllAttributes();&#xA;        allAttributes->insert(allAttributes->end(), attributesOfClass->begin(), attributesOfClass->end());&#xA;    }&#xA;    return allAttributes;"/>
       </eAnnotations>
     </eOperations>
@@ -638,7 +638,7 @@
       <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
         <details key="documentation" value="Retrieves all the operations of this classifier, including those inherited from its parents."/>
       </eAnnotations>
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="&#x9;std::shared_ptr&lt;Bag&lt;uml::Operation>> allOperations(new Bag&lt;uml::Operation>());&#xA;&#x9;const std::shared_ptr&lt;Bag&lt;uml::Feature>>&amp; allDirectFeatures = this->getFeature();&#xA;&#x9;&#xA;&#x9;for(const std::shared_ptr&lt;uml::Feature>&amp; directFeature : *allDirectFeatures)&#xA;&#x9;{&#xA;&#x9;&#x9;if(directFeature->eClass()->_getID() == uml::umlPackage::OPERATION_CLASS)&#xA;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;std::shared_ptr&lt;uml::Operation> operation = std::dynamic_pointer_cast&lt;uml::Operation>(directFeature);&#xA;&#x9;&#x9;&#x9;allOperations->add(operation);&#xA;&#x9;&#x9;}&#xA;&#x9;}&#xA;&#x9;&#xA;&#x9;std::shared_ptr&lt;Bag&lt;uml::Classifier>> superTypes = this->getGenerals();&#xA;&#x9;&#xA;&#x9;for(const std::shared_ptr&lt;uml::Classifier>&amp; superType : *superTypes)&#xA;&#x9;{&#xA;&#x9;&#x9;std::shared_ptr&lt;Bag&lt;uml::Operation>> superTypeOperations = superType->getAllOperations();&#xA;&#x9;&#x9;allOperations->insert(allOperations->end(), superTypeOperations->begin(), superTypeOperations->end());&#xA;&#x9;}&#xA;&#x9;&#xA;&#x9;return allOperations;"/>
       </eAnnotations>
     </eOperations>
@@ -711,7 +711,7 @@
       <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
         <details key="documentation" value="The query allParents() gives all of the direct and indirect ancestors of a generalized Classifier.&#xA;result = (parents()->union(parents()->collect(allParents())->asSet()))&#xA;&lt;p>From package UML::Classification.&lt;/p>"/>
       </eAnnotations>
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="std::shared_ptr&lt;Bag&lt;uml::Classifier>> allParents(new Bag&lt;uml::Classifier>());&#xA;std::shared_ptr&lt;Bag&lt;uml::Classifier>> parents = this->parents();&#xA;&#x9;&#xA;allParents->insert(allParents->begin(), parents->begin(), parents->end());&#xA;&#x9;&#xA;for(const std::shared_ptr&lt;Classifier>&amp; parent : *parents)&#xA;{&#xA;&#x9;std::shared_ptr&lt;Bag&lt;uml::Classifier>> allParentsOfParent = parent->allParents();&#xA;&#x9;allParents->insert(allParents->end(), allParentsOfParent->begin(), allParentsOfParent->end());&#xA;}&#xA;&#xA;return allParents;"/>
       </eAnnotations>
     </eOperations>
@@ -723,7 +723,7 @@
       <eAnnotations source="http://www.eclipse.org/uml2/2.0.0/UML">
         <details key="originalName" value="general"/>
       </eAnnotations>
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="return parents();"/>
       </eAnnotations>
     </eOperations>
@@ -764,7 +764,7 @@
       <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
         <details key="documentation" value="The query parents() gives all of the immediate ancestors of a generalized Classifier.&#xA;result = (generalization.general->asSet())&#xA;&lt;p>From package UML::Classification.&lt;/p>"/>
       </eAnnotations>
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="std::shared_ptr&lt;Bag&lt;uml::Classifier>> returnList(new Bag&lt;uml::Classifier>());&#xA;&#xA;&#x9;for(const std::shared_ptr&lt;Generalization>&amp; gen : *getGeneralization())&#xA;&#x9;{&#xA;&#x9;&#x9;returnList->push_back(gen->getGeneral());&#xA;&#x9;}&#xA;&#xA;&#x9;return returnList;"/>
       </eAnnotations>
     </eOperations>
@@ -773,7 +773,7 @@
       <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
         <details key="documentation" value="The Interfaces directly realized by this Classifier&#xA;result = ((clientDependency->&#xD;&#xA;  select(oclIsKindOf(Realization) and supplier->forAll(oclIsKindOf(Interface))))->&#xD;&#xA;      collect(supplier.oclAsType(Interface))->asSet())&#xA;&lt;p>From package UML::Classification.&lt;/p>"/>
       </eAnnotations>
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="std::shared_ptr&lt;Bag&lt;uml::Interface>> directlyRealizedInterfaces(new Bag&lt;uml::Interface>());&#xA;std::shared_ptr&lt;uml::BehavioredClassifier> bClassifier = std::dynamic_pointer_cast&lt;uml::BehavioredClassifier>(getThisClassifierPtr());&#xA;&#xA;if(bClassifier != nullptr)&#xA;{&#xA;&#x9;const std::shared_ptr&lt;Bag&lt;uml::InterfaceRealization>>&amp; interfaceRealizations = bClassifier->getInterfaceRealization();&#xA;&#x9;for(const std::shared_ptr&lt;uml::InterfaceRealization>&amp; interfaceRealization : *interfaceRealizations)&#xA;&#x9;{&#xA;&#x9;&#x9;const std::shared_ptr&lt;uml::Interface>&amp; contract = interfaceRealization->getContract();&#xA;&#xA;&#x9;&#x9;if(contract != nullptr)&#xA;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;directlyRealizedInterfaces->add(contract);&#xA;&#x9;&#x9;}&#xA;&#x9;}&#xA;}&#xA;&#xA;return directlyRealizedInterfaces;"/>
       </eAnnotations>
     </eOperations>
@@ -781,7 +781,7 @@
       <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
         <details key="documentation" value="The Interfaces directly used by this Classifier&#xA;result = ((supplierDependency->&#xD;&#xA;  select(oclIsKindOf(Usage) and client->forAll(oclIsKindOf(Interface))))->&#xD;&#xA;    collect(client.oclAsType(Interface))->asSet())&#xA;&lt;p>From package UML::Classification.&lt;/p>"/>
       </eAnnotations>
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="&#x9;std::shared_ptr&lt;Bag&lt;uml::Interface>> directlyUsedInterfaces(new Bag&lt;uml::Interface>());&#xA;&#xA;&#x9;const std::shared_ptr&lt;Bag&lt;uml::Dependency>>&amp; clientDependencies = this->getClientDependency();&#xA;&#x9;&#xA;&#x9;for(const std::shared_ptr&lt;uml::Dependency>&amp; clientDependency : *clientDependencies)&#xA;&#x9;{&#xA;&#x9;&#x9;if(clientDependency->eClass()->_getID() == uml::umlPackage::USAGE_CLASS)&#xA;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;std::shared_ptr&lt;uml::Usage> usage = std::dynamic_pointer_cast&lt;uml::Usage>(clientDependency);&#xA;&#x9;&#x9;&#x9;const std::shared_ptr&lt;Bag&lt;uml::NamedElement>>&amp; suppliers = usage->getSupplier();&#xA;&#x9;&#x9;&#x9;std::shared_ptr&lt;Bag&lt;uml::Interface>> interfacesInSuppliers(new Bag&lt;uml::Interface>());&#xA;&#x9;&#x9;&#x9;&#xA;&#x9;&#x9;&#x9;for(const std::shared_ptr&lt;uml::NamedElement>&amp; supplier : *suppliers)&#xA;&#x9;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;&#x9;if(supplier->eClass()->_getID() == uml::umlPackage::INTERFACE_CLASS)&#xA;&#x9;&#x9;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;std::shared_ptr&lt;uml::Interface> supplyingInterface = std::dynamic_pointer_cast&lt;uml::Interface>(supplier);&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;interfacesInSuppliers->add(supplyingInterface);&#xA;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#xA;&#x9;&#x9;&#x9;directlyUsedInterfaces->insert(directlyUsedInterfaces->end(), interfacesInSuppliers->begin(), interfacesInSuppliers->end());&#xA;&#x9;&#x9;}&#xA;&#x9;}&#xA;&#x9;&#xA;&#x9;return directlyUsedInterfaces;"/>
       </eAnnotations>
     </eOperations>
@@ -789,7 +789,7 @@
       <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
         <details key="documentation" value="The Interfaces realized by this Classifier and all of its generalizations&#xA;result = (directlyRealizedInterfaces()->union(self.allParents()->collect(directlyRealizedInterfaces()))->asSet())&#xA;&lt;p>From package UML::Classification.&lt;/p>"/>
       </eAnnotations>
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="std::shared_ptr&lt;Bag&lt;uml::Interface>> allRealizedInterface(new Bag&lt;uml::Interface>());&#xA;std::shared_ptr&lt;Bag&lt;uml::Interface>> directlyRealizedInterfaces = this->directlyRealizedInterfaces();&#xA;&#x9;&#xA;allRealizedInterface->insert(allRealizedInterface->end(), directlyRealizedInterfaces->begin(), directlyRealizedInterfaces->end());&#xA;&#x9;&#xA;std::shared_ptr&lt;Bag&lt;uml::Classifier>> superClasses = this->getGenerals();&#xA;for(const std::shared_ptr&lt;uml::Classifier>&amp; superClass : *superClasses)&#xA;{&#xA;&#x9;std::shared_ptr&lt;Bag&lt;uml::Interface>> superRealizedInterfaces = superClass->allRealizedInterfaces();&#xA;&#x9;allRealizedInterface->insert(allRealizedInterface->end(), superRealizedInterfaces->begin(), superRealizedInterfaces->end());&#xA;}&#xA;&#xA;return allRealizedInterface;"/>
       </eAnnotations>
     </eOperations>
@@ -797,7 +797,7 @@
       <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
         <details key="documentation" value="The Interfaces used by this Classifier and all of its generalizations&#xA;result = (directlyUsedInterfaces()->union(self.allParents()->collect(directlyUsedInterfaces()))->asSet())&#xA;&lt;p>From package UML::Classification.&lt;/p>"/>
       </eAnnotations>
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="&#x9;std::shared_ptr&lt;Bag&lt;uml::Interface>> allUsedInterfaces(new Bag&lt;uml::Interface>());&#xA;&#x9;std::shared_ptr&lt;Bag&lt;uml::Interface>> directlyUsedInterfaces = this->directlyUsedInterfaces();&#xA;&#x9;&#xA;&#x9;allUsedInterfaces->insert(allUsedInterfaces->end(), directlyUsedInterfaces->begin(), directlyUsedInterfaces->end());&#xA;&#x9;&#xA;&#x9;std::shared_ptr&lt;Bag&lt;uml::Classifier>> superClasses = this->getGenerals();&#xA;&#x9;for(const std::shared_ptr&lt;uml::Classifier>&amp; superClass : *superClasses)&#xA;&#x9;{&#xA;&#x9;&#x9;std::shared_ptr&lt;Bag&lt;uml::Interface>> superUsedInterfaces = superClass->allUsedInterfaces();&#xA;&#x9;&#x9;allUsedInterfaces->insert(allUsedInterfaces->end(), superUsedInterfaces->begin(), superUsedInterfaces->end());&#xA;&#x9;}&#xA;&#xA;&#x9;return allUsedInterfaces;"/>
       </eAnnotations>
     </eOperations>
@@ -821,7 +821,7 @@
       <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
         <details key="documentation" value="Retrieves the value of the property with the specified name."/>
       </eAnnotations>
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="&#x9;const std::shared_ptr&lt;Bag&lt;uml::Property>>&amp; propertyList = this->getMetaClass()->getAttribute();&#xA;&#x9;for(const std::shared_ptr&lt;uml::Property>&amp; p : *propertyList)&#xA;&#x9;{&#xA;&#x9;&#x9;if(p->getName()==propertyName)&#xA;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;return this->get(p);&#xA;&#x9;&#x9;}&#xA;&#x9;}&#xA;&#x9;return eAny(nullptr, -1, false);"/>
       </eAnnotations>
       <eParameters name="propertyName" ordered="false" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/uml2/5.0.0/Types#//String">
@@ -1124,7 +1124,7 @@
     <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
       <details key="documentation" value="A NamedElement is an Element in a model that may have a name. The name may be given directly and/or via the use of a StringExpression.&#xA;&lt;p>From package UML::CommonStructure.&lt;/p>"/>
     </eAnnotations>
-    <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+    <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
       <details key="implIncludes" value="#include &lt;algorithm>"/>
     </eAnnotations>
     <eAnnotations source="constraints">
@@ -1234,7 +1234,7 @@
       <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
         <details key="documentation" value="The query allNamespaces() gives the sequence of Namespaces in which the NamedElement is nested, working outwards.&#xA;result = (&#xA;if owner = null&#xA;  then OrderedSet{}&#xA;else&#xA;  let enclosingNamespace : Namespace =&#xA;    if owner.oclIsKindOf(TemplateParameter) and owner.oclAsType(TemplateParameter).signature.template.oclIsKindOf(Namespace)&#xA;      then owner.oclAsType(TemplateParameter).signature.template.oclAsType(Namespace)&#xA;    else&#xA;      namespace&#xA;    endif&#xA;  in enclosingNamespace.allNamespaces()->prepend(enclosingNamespace)&#xA;endif)&#xA;&lt;p>From package UML::CommonStructure.&lt;/p>"/>
       </eAnnotations>
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="std::shared_ptr&lt;Bag&lt;uml::Namespace>> allNS(new Bag&lt;uml::Namespace>());&#xA;    if (getNamespace().lock() == nullptr)&#xA;    {&#xA;        return allNS;&#xA;    }&#xA;    else&#xA;    {&#xA;    &#x9;std::shared_ptr&lt;Bag&lt;uml::Namespace>> currentNSList = getNamespace().lock()->allNamespaces();&#xA;        allNS->insert(allNS->end(), currentNSList->begin(), currentNSList->end());&#xA;        currentNSList = nullptr;&#xA;&#xA;        std::shared_ptr&lt;uml::Namespace> currentNS = getNamespace().lock();&#xA;        if (currentNS != nullptr)&#xA;        {&#xA;            allNS->push_back(currentNS);&#xA;        }&#xA;        return allNS;&#xA;    }"/>
         <details key="const"/>
       </eAnnotations>
@@ -1259,7 +1259,7 @@
       <eAnnotations source="http://www.eclipse.org/uml2/2.0.0/UML">
         <details key="originalName" value="qualifiedName"/>
       </eAnnotations>
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="std::shared_ptr&lt;Bag&lt;uml::Namespace>>  allNS = allNamespaces();&#xA;&#xA;    if(!this->getName().empty() &amp;&amp; std::none_of(allNS->cbegin(), allNS->cend(), [](std::shared_ptr&lt;uml::Namespace> ns){ return ns->getName().empty(); }))&#xA;    {&#xA;        std::string ret;&#xA;        for(const std::shared_ptr&lt;uml::Namespace>&amp; ns : *allNS )&#xA;        {&#xA;            ret += ns->getName() + separator();&#xA;        }&#xA;        ret += getName();&#xA;        return ret;&#xA;    }&#xA;    else&#xA;    {&#xA;        return std::string();&#xA;    }"/>
         <details key="const"/>
       </eAnnotations>
@@ -1268,7 +1268,7 @@
       <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
         <details key="documentation" value="The query separator() gives the string that is used to separate names when constructing a qualifiedName.&#xA;result = ('::')&#xA;&lt;p>From package UML::CommonStructure.&lt;/p>"/>
       </eAnnotations>
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="return &quot;::&quot;;"/>
         <details key="const"/>
       </eAnnotations>
@@ -1317,7 +1317,7 @@
       <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
         <details key="documentation" value="A name that allows the NamedElement to be identified within a hierarchy of nested Namespaces. It is constructed from the names of the containing Namespaces starting at the root of the hierarchy and ending with the name of the NamedElement itself.&#xA;&lt;p>From package UML::CommonStructure.&lt;/p>"/>
       </eAnnotations>
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="noGetter"/>
       </eAnnotations>
     </eStructuralFeatures>
@@ -1332,7 +1332,7 @@
     <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
       <details key="documentation" value="An Element is a constituent of a model. As such, it has the capability of owning other Elements.&#xA;&lt;p>From package UML::CommonStructure.&lt;/p>"/>
     </eAnnotations>
-    <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+    <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
       <details key="implIncludes" value="#include &quot;util/stereotypestorage.hpp&quot;"/>
     </eAnnotations>
     <eAnnotations source="constraints">
@@ -1389,7 +1389,7 @@
       <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
         <details key="documentation" value="Applies the specified stereotype to this element."/>
       </eAnnotations>
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="util::StereotypeStorage::eInstance()->applyStereotype(getThisElementPtr(), stereotype);&#xD;&#xA;&#x9;return nullptr;"/>
       </eAnnotations>
       <eParameters name="stereotype" ordered="false" lowerBound="1" eType="#//Stereotype">
@@ -1437,7 +1437,7 @@
       <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
         <details key="documentation" value="Retrieves the stereotype with the specified qualified name that is applied to this element, or null if no such stereotype is  applied."/>
       </eAnnotations>
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="return util::StereotypeStorage::eInstance()->getAppliedStereotype(getThisElementPtr(), qualifiedName);"/>
         <details key="const"/>
       </eAnnotations>
@@ -1451,7 +1451,7 @@
       <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
         <details key="documentation" value="Retrieves the stereotypes that are applied to this element."/>
       </eAnnotations>
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="return util::StereotypeStorage::eInstance()->getAppliedStereotypes(getThisElementPtr());"/>
         <details key="const"/>
       </eAnnotations>
@@ -1575,7 +1575,7 @@
       <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
         <details key="documentation" value="Retrieves the value of the property with the specified name in the specified stereotype for this element."/>
       </eAnnotations>
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="std::shared_ptr&lt;uml::Stereotype> stereoInstance = util::StereotypeStorage::eInstance()->getAppliedStereotype(getThisElementPtr(), stereotype->getQualifiedName());&#xA;&#x9;if(stereoInstance == nullptr)&#xA;&#x9;{&#xA;&#x9;&#x9;return eAny(nullptr, -1, false);&#xA;&#x9;}&#xA;&#xA;&#x9;return stereoInstance->getPropertyValue(propertyName);"/>
       </eAnnotations>
       <eParameters name="stereotype" ordered="false" lowerBound="1" eType="#//Stereotype">
@@ -1628,7 +1628,7 @@
       <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
         <details key="documentation" value="Determines whether the specified stereotype is applied to this element."/>
       </eAnnotations>
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="return util::StereotypeStorage::eInstance()->isStereotypeApplied(getThisElementPtr(), stereotype);"/>
       </eAnnotations>
       <eParameters name="stereotype" ordered="false" lowerBound="1" eType="#//Stereotype">
@@ -1661,7 +1661,7 @@
       <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
         <details key="documentation" value="Sets the value of the property with the specified name in the specified stereotype for this element."/>
       </eAnnotations>
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="uml::NamedElement * elem = dynamic_cast&lt;uml::NamedElement *>(this);&#xA;if(elem)&#xA;{&#xA;    //apply stereotype to map&#xA;    //std::vector&lt;uml::Stereotype *> appliedStList = map->find(elem->getQualifiedName())&#xA;    //return std::any(appliedStList->cbegin();appliedStList->cend();[stereotype](stereo){return });&#xA;}"/>
       </eAnnotations>
       <eParameters name="stereotype" ordered="false" lowerBound="1" eType="#//Stereotype">
@@ -1694,7 +1694,7 @@
       <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
         <details key="documentation" value="The query allOwnedElements() gives all of the direct and indirect ownedElements of an Element.&#xA;result = (ownedElement->union(ownedElement->collect(e | e.allOwnedElements()))->asSet())&#xA;&lt;p>From package UML::CommonStructure.&lt;/p>"/>
       </eAnnotations>
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="&#x9;std::shared_ptr&lt;Bag&lt;uml::Element>> allOwnedElements(new Bag&lt;uml::Element>());&#xA;&#x9;allOwnedElements->insert(allOwnedElements->begin(), this->getOwnedElement()->begin(), this->getOwnedElement()->end());&#xA;&#xA;&#x9;for(const std::shared_ptr&lt;uml::Element>&amp; ownedElement : *allOwnedElements)&#xA;&#x9;{&#xA;&#x9;&#x9;std::shared_ptr&lt;Bag&lt;uml::Element>> recursivelyOwnedElements = ownedElement->allOwnedElements();&#xA;&#x9;&#x9;allOwnedElements->insert(allOwnedElements->end(), recursivelyOwnedElements->begin(), recursivelyOwnedElements->end());&#xA;&#x9;}&#xA;&#xA;&#x9;return allOwnedElements;"/>
       </eAnnotations>
     </eOperations>
@@ -1708,7 +1708,7 @@
         <details key="documentation" value="Returns the Class that describes this element.&#xD;&#xA;&#xD;&#xA;&lt;span style=&quot;background-color:#FF8000&quot;>This Element was merged from mof::Reflection package.&lt;/span>"/>
       </eAnnotations>
       <eAnnotations source="merge" references="#//Extension/getMetaclass"/>
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="//TODO return generate MetaClass for all UML-Classes in core generator (already done in UML generator) (temporarily used to detect ecore generated uml-Model see OCL())&#xA;&#x9;static const std::shared_ptr&lt;uml::Class> nullPointer = nullptr;&#xA;&#xA;&#x9;return nullPointer;"/>
         <details key="const"/>
         <details key="forceConstRefReturn"/>
@@ -1742,7 +1742,7 @@
         <details key="documentation" value="The Element that owns this Element.&#xA;&lt;p>From package UML::CommonStructure.&lt;/p>"/>
       </eAnnotations>
       <eAnnotations source="union"/>
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="isContainerAttribute" value="true"/>
       </eAnnotations>
     </eStructuralFeatures>
@@ -2866,7 +2866,7 @@
       <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
         <details key="documentation" value="Gets the value of the given property. If the Property has multiplicity upper bound of 1, get() returns the value of the&#xD;&#xA;Property. If Property has multiplicity upper bound >1, get() returns a ReflectiveCollection containing the values of the&#xD;&#xA;Property. If there are no values, the ReflectiveCollection returned is empty. "/>
       </eAnnotations>
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="const"/>
       </eAnnotations>
       <eParameters name="_property" eType="#//Property"/>
@@ -2882,7 +2882,7 @@
       <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
         <details key="documentation" value="If Property has multiplicity upper bound >1, add() will automatically add the value to the collection."/>
       </eAnnotations>
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="return this->add(_property, value, -1);"/>
       </eAnnotations>
       <eParameters name="_property" eType="#//Property"/>
@@ -3247,7 +3247,7 @@
         <eParameters name="redefiningElement" ordered="false" lowerBound="1" eType="#//RedefinableElement"/>
       </contents>
     </eAnnotations>
-    <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+    <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
       <details key="implIncludes" value="#include &quot;uml/AggregationKind.hpp&quot;"/>
     </eAnnotations>
     <eAnnotations source="constraints">
@@ -3550,7 +3550,7 @@
       <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
         <details key="documentation" value="The value of isComposite is true only if aggregation is composite.&#xA;result = (aggregation = AggregationKind::composite)&#xA;&lt;p>From package UML::Classification.&lt;/p>"/>
       </eAnnotations>
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="return (getAggregation() == AggregationKind::COMPOSITE);"/>
       </eAnnotations>
     </eOperations>
@@ -4891,36 +4891,36 @@
       <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
         <details key="documentation" value="Retrieves the (only) return result parameter for this operation."/>
       </eAnnotations>
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="return this->returnResult();"/>
       </eAnnotations>
     </eOperations>
     <eOperations name="setIsOrdered" ordered="false" lowerBound="1">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="m_isOrdered = newIsOrdered;"/>
       </eAnnotations>
       <eParameters name="newIsOrdered" ordered="false" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/uml2/5.0.0/Types#//Boolean"/>
     </eOperations>
     <eOperations name="setIsUnique" ordered="false" lowerBound="1">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="m_isUnique = newIsUnique;"/>
       </eAnnotations>
       <eParameters name="newIsUnique" ordered="false" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/uml2/5.0.0/Types#//Boolean"/>
     </eOperations>
     <eOperations name="setLower" ordered="false" lowerBound="1">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="m_lower = newLower;"/>
       </eAnnotations>
       <eParameters name="newLower" ordered="false" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/uml2/5.0.0/Types#//Integer"/>
     </eOperations>
     <eOperations name="setType" ordered="false" lowerBound="1">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="m_type = newType;"/>
       </eAnnotations>
       <eParameters name="newType" ordered="false" lowerBound="1" eType="#//Type"/>
     </eOperations>
     <eOperations name="setUpper" ordered="false" lowerBound="1">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="m_upper = newUpper;"/>
       </eAnnotations>
       <eParameters name="newUpper" ordered="false" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/uml2/5.0.0/Types#//UnlimitedNatural"/>
@@ -4948,7 +4948,7 @@
       <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
         <details key="documentation" value="The query returnResult() returns the set containing the return parameter of the Operation if one exists, otherwise, it returns an empty set&#xA;result = (ownedParameter->select (direction = ParameterDirectionKind::return)->asSet())&#xA;&lt;p>From package UML::Classification.&lt;/p>"/>
       </eAnnotations>
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="const std::shared_ptr&lt;Bag&lt;uml::Parameter>>&amp; ownedParameters = this->getOwnedParameter();&#xA;&#x9;std::shared_ptr&lt;uml::Parameter> returnResult;&#xA;&#xA;&#x9;for(const std::shared_ptr&lt;uml::Parameter>&amp; p : *ownedParameters)&#xA;&#x9;{&#xA;&#x9;&#x9;if(p->getDirection() == uml::ParameterDirectionKind::RETURN)&#xA;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;&#x9;returnResult=p;&#xA;&#x9;&#x9;&#x9;&#x9;break;&#xA;&#x9;&#x9;}&#xA;&#x9;}&#xA;&#x9;&#xA;&#x9;return returnResult;"/>
       </eAnnotations>
     </eOperations>
@@ -4972,7 +4972,7 @@
       </eAnnotations>
     </eOperations>
     <eOperations name="matches" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/uml2/5.0.0/Types#//Boolean">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="//Checks whether two uml::Operations share the same name and input parameter types (= share same signature)&#xA;&#xA;bool equals = false;&#xA;&#xA;if(this->getName() != comparedOperation->getName()) {return equals;}&#xA;&#xA;const std::shared_ptr&lt;Bag&lt;uml::Parameter>>&amp; thisParameters = this->getOwnedParameter();&#xA;const std::shared_ptr&lt;Bag&lt;uml::Parameter>>&amp; otherParameters = comparedOperation->getOwnedParameter();&#xA;&#xA;if(thisParameters->size() != otherParameters->size()) {return equals;}&#xA;&#xA;for(unsigned int i = 0; i &lt; thisParameters->size(); i++)&#xA;{&#xA;&#x9;if(thisParameters->at(i)->getType() != otherParameters->at(i)->getType()) {return equals;}&#xA;}&#xA;&#xA;equals = true;&#xA;return equals;&#xA;"/>
       </eAnnotations>
       <eParameters name="comparedOperation" lowerBound="1" eType="#//Operation"/>
@@ -5072,7 +5072,7 @@
     </eStructuralFeatures>
     <eStructuralFeatures xsi:type="ecore:EReference" name="ownedParameter" upperBound="-1"
         eType="#//Parameter" containment="true" eOpposite="#//Parameter/operation">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="getterName" value="getProperty_OwnedParameter"/>
         <details key="suppressConstRefReturn"/>
       </eAnnotations>
@@ -5997,7 +5997,7 @@
         <details key="documentation" value="The StateMachines of which this is an extension.&#xA;&lt;p>From package UML::StateMachines.&lt;/p>"/>
       </eAnnotations>
       <eAnnotations source="redefines" references="#//Behavior/redefinedBehavior"/>
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="suppressConstRefReturn"/>
       </eAnnotations>
     </eStructuralFeatures>
@@ -6564,7 +6564,7 @@
       </contents>
     </eAnnotations>
     <eOperations name="isComposite" ordered="false" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/uml2/5.0.0/Types#//Boolean">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="return !this->getRegion()->empty();"/>
       </eAnnotations>
       <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
@@ -6572,7 +6572,7 @@
       </eAnnotations>
     </eOperations>
     <eOperations name="isOrthogonal" ordered="false" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/uml2/5.0.0/Types#//Boolean">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="return this->getRegion()->size() > 1;"/>
       </eAnnotations>
       <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
@@ -6580,7 +6580,7 @@
       </eAnnotations>
     </eOperations>
     <eOperations name="isSimple" ordered="false" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/uml2/5.0.0/Types#//Boolean">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="return this->getRegion()->empty();"/>
       </eAnnotations>
       <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
@@ -6588,7 +6588,7 @@
       </eAnnotations>
     </eOperations>
     <eOperations name="isSubmachineState" ordered="false" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/uml2/5.0.0/Types#//Boolean">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="return this->getSubmachine() != nullptr;"/>
       </eAnnotations>
       <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
@@ -6646,7 +6646,7 @@
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="isComposite" ordered="false"
         lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/uml2/5.0.0/Types#//Boolean"
         changeable="false" volatile="true" transient="true" derived="true">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="doNotGenerate"/>
       </eAnnotations>
       <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
@@ -6656,7 +6656,7 @@
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="isOrthogonal" ordered="false"
         lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/uml2/5.0.0/Types#//Boolean"
         changeable="false" volatile="true" transient="true" derived="true">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="doNotGenerate"/>
       </eAnnotations>
       <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
@@ -6667,7 +6667,7 @@
         lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/uml2/5.0.0/Types#//Boolean"
         changeable="false" volatile="true" transient="true" defaultValueLiteral="true"
         derived="true">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="doNotGenerate"/>
       </eAnnotations>
       <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
@@ -6677,7 +6677,7 @@
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="isSubmachineState" ordered="false"
         lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/uml2/5.0.0/Types#//Boolean"
         changeable="false" volatile="true" transient="true" derived="true">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="doNotGenerate"/>
       </eAnnotations>
       <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
@@ -6890,7 +6890,7 @@
       <eAnnotations source="http://www.eclipse.org/uml2/2.0.0/UML">
         <details key="originalName" value="provided"/>
       </eAnnotations>
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="&#x9;if(m_isConjugated) return this->basicRequired();&#xA;&#x9;else return this->basicProvided();"/>
       </eAnnotations>
     </eOperations>
@@ -6902,7 +6902,7 @@
       <eAnnotations source="http://www.eclipse.org/uml2/2.0.0/UML">
         <details key="originalName" value="required"/>
       </eAnnotations>
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="&#x9;if(m_isConjugated) return this->basicProvided();&#xA;&#x9;else return this->basicRequired();"/>
       </eAnnotations>
     </eOperations>
@@ -6910,7 +6910,7 @@
       <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
         <details key="documentation" value="The union of the sets of Interfaces realized by the type of the Port and its supertypes, or directly the type of the Port if the Port is typed by an Interface.&#xA;result = (if type.oclIsKindOf(Interface) &#xD;&#xA;then type.oclAsType(Interface)->asSet() &#xD;&#xA;else type.oclAsType(Classifier).allRealizedInterfaces() &#xD;&#xA;endif)&#xA;&lt;p>From package UML::StructuredClassifiers.&lt;/p>"/>
       </eAnnotations>
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="&#x9;std::shared_ptr&lt;Bag&lt;uml::Interface>> providedInterfaces(new Bag&lt;uml::Interface>());&#xA;&#x9;std::shared_ptr&lt;uml::Classifier> type = std::dynamic_pointer_cast&lt;uml::Classifier>(this->getType());&#xA;&#x9;&#xA;&#x9;if(std::dynamic_pointer_cast&lt;uml::Interface>(type) != nullptr)&#xA;&#x9;{&#xA;&#x9;&#x9;providedInterfaces->add(std::dynamic_pointer_cast&lt;uml::Interface>(type));&#xA;&#x9;}&#xA;&#x9;else&#xA;&#x9;{&#xA;&#x9;&#x9;std::shared_ptr&lt;Bag&lt;uml::Interface>> typingClassRealizedInterfaces = type->allRealizedInterfaces();&#xA;&#x9;&#x9;providedInterfaces->insert(providedInterfaces->end(), typingClassRealizedInterfaces->begin(), typingClassRealizedInterfaces->end());&#xA;&#x9;}&#xA;&#x9;return providedInterfaces;"/>
       </eAnnotations>
     </eOperations>
@@ -6918,7 +6918,7 @@
       <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
         <details key="documentation" value="The union of the sets of Interfaces used by the type of the Port and its supertypes.&#xA;result = ( type.oclAsType(Classifier).allUsedInterfaces() )&#xA;&lt;p>From package UML::StructuredClassifiers.&lt;/p>"/>
       </eAnnotations>
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="&#x9;std::shared_ptr&lt;Bag&lt;uml::Interface>> requiredInterfaces(new Bag&lt;uml::Interface>());&#xA;&#x9;std::shared_ptr&lt;uml::Classifier> type = std::dynamic_pointer_cast&lt;uml::Classifier>(this->getType());&#xA;&#x9;&#xA;&#x9;std::shared_ptr&lt;Bag&lt;uml::Interface>> typingClassRequiredInterfaces = type->allUsedInterfaces();&#xA;&#x9;requiredInterfaces->insert(requiredInterfaces->end(), typingClassRequiredInterfaces->begin(), typingClassRequiredInterfaces->end());&#xA;&#x9;&#xA;&#x9;return requiredInterfaces;"/>
       </eAnnotations>
     </eOperations>
@@ -8201,7 +8201,7 @@
       <eAnnotations source="http://www.eclipse.org/uml2/2.0.0/UML">
         <details key="originalName" value="part"/>
       </eAnnotations>
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="&#x9;return this->getPart();"/>
       </eAnnotations>
     </eOperations>
@@ -8229,7 +8229,7 @@
       <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
         <details key="documentation" value="The Properties specifying instances that the StructuredClassifier owns by composition. This collection is derived, selecting those owned Properties where isComposite is true.&#xA;&lt;p>From package UML::StructuredClassifiers.&lt;/p>"/>
       </eAnnotations>
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="getterBody" value="&#x9;const std::shared_ptr&lt;Bag&lt;uml::Property>>&amp; ownedAttribute = this->getOwnedAttribute();&#xA;&#x9;std::shared_ptr&lt;Bag&lt;uml::Property>> ownedParts(new Bag&lt;uml::Property>());&#xA;&#xA;&#x9;for(const std::shared_ptr&lt;uml::Property>&amp; property : *ownedAttribute)&#xA;&#x9;{&#xA;&#x9;&#x9;if(property->isComposite())&#xA;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;ownedParts->add(property);&#xA;&#x9;&#x9;}&#xA;&#x9;}&#xA;&#xA;&#x9;return ownedParts;"/>
         <details key="suppressConstRefReturn"/>
       </eAnnotations>
@@ -8519,7 +8519,7 @@
       </eAnnotations>
       <eAnnotations source="redefines" references="#//TemplateSignature/template"/>
       <eAnnotations source="subsets" references="#//RedefinableElement/redefinitionContext"/>
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="sharedAggregation"/>
       </eAnnotations>
     </eStructuralFeatures>
@@ -8949,7 +8949,7 @@
       <eAnnotations source="http://www.eclipse.org/uml2/2.0.0/UML">
         <details key="originalName" value="ownedPort"/>
       </eAnnotations>
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="&#x9;return this->getOwnedPort();"/>
       </eAnnotations>
     </eOperations>
@@ -8960,7 +8960,7 @@
         <details key="documentation" value="The Ports owned by the EncapsulatedClassifier.&#xA;&lt;p>From package UML::StructuredClassifiers.&lt;/p>"/>
       </eAnnotations>
       <eAnnotations source="subsets" references="#//StructuredClassifier/ownedAttribute"/>
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="getterBody" value="const std::shared_ptr&lt;SubsetUnion&lt;uml::Property, uml::ConnectableElement, uml::NamedElement, uml::Property>>&amp; ownedAttributes = this->getOwnedAttribute();&#xA;&#x9;std::shared_ptr&lt;Subset&lt;uml::Port, uml::Property>> ownedPort(new Subset&lt;uml::Port, uml::Property>());&#xA;&#x9;ownedPort->initSubset(ownedAttributes);&#xA;&#xA;&#x9;for(const std::shared_ptr&lt;uml::Property>&amp; ownedAttribute : *ownedAttributes)&#xA;&#x9;{&#xA;&#x9;&#x9;if(ownedAttribute->eClass()->_getID() == uml::umlPackage::PORT_CLASS)&#xA;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;std::shared_ptr&lt;uml::Port> port = std::dynamic_pointer_cast&lt;uml::Port>(ownedAttribute);&#xA;&#x9;&#x9;&#x9;ownedPort->add(port);&#xA;&#x9;&#x9;}&#xA;&#x9;}&#xA;&#xA;&#x9;return ownedPort;"/>
         <details key="suppressConstRefReturn"/>
       </eAnnotations>
@@ -11826,7 +11826,7 @@
         <details key="documentation" value="The OutputPins that onto which are moved values from the bodyOutputs of the Clause selected for execution.&#xA;&lt;p>From package UML::Actions.&lt;/p>"/>
       </eAnnotations>
       <eAnnotations source="redefines" references="#//StructuredActivityNode/structuredNodeOutput"/>
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="suppressConstRefReturn"/>
       </eAnnotations>
     </eStructuralFeatures>
@@ -12502,7 +12502,7 @@
         <details key="documentation" value="A list of InputPins whose values are moved into the loopVariable Pins before the first iteration of the loop.&#xA;&lt;p>From package UML::Actions.&lt;/p>"/>
       </eAnnotations>
       <eAnnotations source="redefines" references="#//StructuredActivityNode/structuredNodeInput"/>
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="suppressConstRefReturn"/>
       </eAnnotations>
     </eStructuralFeatures>
@@ -12512,7 +12512,7 @@
         <details key="documentation" value="A list of OutputPins that receive the loopVariable values after the last iteration of the loop and constitute the output of the LoopNode.&#xA;&lt;p>From package UML::Actions.&lt;/p>"/>
       </eAnnotations>
       <eAnnotations source="redefines" references="#//StructuredActivityNode/structuredNodeOutput"/>
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="suppressConstRefReturn"/>
       </eAnnotations>
     </eStructuralFeatures>
@@ -13869,7 +13869,7 @@
         <details key="documentation" value="The ordered set of ExecutableNodes to be sequenced.&#xA;&lt;p>From package UML::Actions.&lt;/p>"/>
       </eAnnotations>
       <eAnnotations source="redefines" references="#//StructuredActivityNode/node"/>
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="suppressConstRefReturn"/>
       </eAnnotations>
     </eStructuralFeatures>
@@ -16324,7 +16324,7 @@
       <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
         <details key="documentation" value="This query returns the name of the gate, either the explicit name (.name) or the constructed name ('out_&quot; or 'in_' concatenated in front of .message.name) if the explicit name is not present.&#xA;result = (if name->notEmpty() then name->asOrderedSet()->first()&#xD;&#xA;else  if isActual() or isOutsideCF() &#xD;&#xA;  then if isSend() &#xD;&#xA;    then 'out_'.concat(self.message.name->asOrderedSet()->first())&#xD;&#xA;    else 'in_'.concat(self.message.name->asOrderedSet()->first())&#xD;&#xA;    endif&#xD;&#xA;  else if isSend()&#xD;&#xA;    then 'in_'.concat(self.message.name->asOrderedSet()->first())&#xD;&#xA;    else 'out_'.concat(self.message.name->asOrderedSet()->first())&#xD;&#xA;    endif&#xD;&#xA;  endif&#xD;&#xA;endif)&#xA;&lt;p>From package UML::Interactions.&lt;/p>"/>
       </eAnnotations>
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="const"/>
       </eAnnotations>
     </eOperations>
@@ -17892,7 +17892,7 @@
       <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
         <details key="documentation" value="The query booleanValue() gives the value.&#xA;result = (value)&#xA;&lt;p>From package UML::Values.&lt;/p>"/>
       </eAnnotations>
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="return m_value;"/>
       </eAnnotations>
     </eOperations>
@@ -17900,7 +17900,7 @@
       <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
         <details key="documentation" value="The query isComputable() is redefined to be true.&#xA;result = (true)&#xA;&lt;p>From package UML::Values.&lt;/p>"/>
       </eAnnotations>
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="return true;"/>
       </eAnnotations>
     </eOperations>
@@ -17934,7 +17934,7 @@
       <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
         <details key="documentation" value="The query integerValue() gives the value.&#xA;result = (value)&#xA;&lt;p>From package UML::Values.&lt;/p>"/>
       </eAnnotations>
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="return m_value;"/>
       </eAnnotations>
     </eOperations>
@@ -17942,7 +17942,7 @@
       <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
         <details key="documentation" value="The query isComputable() is redefined to be true.&#xA;result = (true)&#xA;&lt;p>From package UML::Values.&lt;/p>"/>
       </eAnnotations>
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="return true;"/>
       </eAnnotations>
     </eOperations>
@@ -17962,7 +17962,7 @@
       <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
         <details key="documentation" value="The query isComputable() is redefined to be true.&#xA;result = (true)&#xA;&lt;p>From package UML::Values.&lt;/p>"/>
       </eAnnotations>
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="return true;"/>
       </eAnnotations>
     </eOperations>
@@ -17970,7 +17970,7 @@
       <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
         <details key="documentation" value="The query isNull() returns true.&#xA;result = (true)&#xA;&lt;p>From package UML::Values.&lt;/p>"/>
       </eAnnotations>
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="return true;"/>
       </eAnnotations>
     </eOperations>
@@ -17988,7 +17988,7 @@
       <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
         <details key="documentation" value="The query isComputable() is redefined to be true.&#xA;result = (true)&#xA;&lt;p>From package UML::Values.&lt;/p>"/>
       </eAnnotations>
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="return true;"/>
       </eAnnotations>
     </eOperations>
@@ -17996,7 +17996,7 @@
       <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
         <details key="documentation" value="The query realValue() gives the value.&#xA;result = (value)&#xA;&lt;p>From package UML::Values.&lt;/p>"/>
       </eAnnotations>
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="return m_value;"/>
       </eAnnotations>
     </eOperations>
@@ -18030,7 +18030,7 @@
       <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
         <details key="documentation" value="The query isComputable() is redefined to be true.&#xA;result = (true)&#xA;&lt;p>From package UML::Values.&lt;/p>"/>
       </eAnnotations>
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="return true;"/>
       </eAnnotations>
     </eOperations>
@@ -18038,7 +18038,7 @@
       <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
         <details key="documentation" value="The query stringValue() gives the value.&#xA;result = (value)&#xA;&lt;p>From package UML::Values.&lt;/p>"/>
       </eAnnotations>
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="return m_value;"/>
       </eAnnotations>
     </eOperations>
@@ -18065,7 +18065,7 @@
       <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
         <details key="documentation" value="The query isComputable() is redefined to be true.&#xA;result = (true)&#xA;&lt;p>From package UML::Values.&lt;/p>"/>
       </eAnnotations>
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="return true;"/>
       </eAnnotations>
     </eOperations>
@@ -18073,7 +18073,7 @@
       <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
         <details key="documentation" value="The query unlimitedValue() gives the value.&#xA;result = (value)&#xA;&lt;p>From package UML::Values.&lt;/p>"/>
       </eAnnotations>
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="return m_value;"/>
       </eAnnotations>
     </eOperations>

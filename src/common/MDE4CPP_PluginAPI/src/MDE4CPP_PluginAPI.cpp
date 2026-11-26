@@ -382,7 +382,7 @@ GenericApi::GenericApi(std::shared_ptr<PluginFramework>& pluginFramework) {
 										{
 											try
 											{
-												const auto ann = op->getEAnnotation("http://tu-ilmenau.de/see/codegen");
+												const auto ann = op->getEAnnotation("http://tu-ilmenau.de/sse/codegen");
 												const auto details = ann ? ann->getDetails() : nullptr;
 												if(details && details->find("doNotGenerate") == details->end())
 												{
@@ -519,7 +519,7 @@ GenericApi::GenericApi(std::shared_ptr<PluginFramework>& pluginFramework) {
 							{
 								try
 								{
-									const auto ann = op->getEAnnotation("http://tu-ilmenau.de/see/codegen");
+									const auto ann = op->getEAnnotation("http://tu-ilmenau.de/sse/codegen");
 									const auto details = ann ? ann->getDetails() : nullptr;
 									if(details && details->find("doNotGenerate") == details->end())
 									{
@@ -886,7 +886,7 @@ GenericApi::GenericApi(std::shared_ptr<PluginFramework>& pluginFramework) {
 				{
 					// IMPORTANT: the "codegen body" annotation lives on the metamodel operation,
 					// not necessarily on the instance EOperation used for eInvoke.
-					const auto ann = targetOp ? targetOp->getEAnnotation("http://tu-ilmenau.de/see/codegen") : nullptr;
+					const auto ann = targetOp ? targetOp->getEAnnotation("http://tu-ilmenau.de/sse/codegen") : nullptr;
 					const auto details = ann ? ann->getDetails() : nullptr;
 					if(details && details->find("doNotGenerate") == details->end())
 					{

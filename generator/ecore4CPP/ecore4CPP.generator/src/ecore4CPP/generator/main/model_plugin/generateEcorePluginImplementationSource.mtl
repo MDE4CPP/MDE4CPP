@@ -106,7 +106,7 @@ std::string [packageName/]::eNS_PREFIX()
 }
 
 [comment]
-// Quelle Wab API - nicht wirklich nötig, da EObject schon alle Oerationen aber alternativer Ansatz zum invoke
+// Quelle Wab API - nicht wirklich nï¿½tig, da EObject schon alle Oerationen aber alternativer Ansatz zum invoke
 bool [packageName/]::canInvoke(const std::shared_ptr<ecore::EObject>& object, const std::string& operationName) const
 {
 	if(!object) return false;
@@ -131,7 +131,7 @@ bool [packageName/]::canInvoke(const std::shared_ptr<ecore::EObject>& object, co
 
 		// By default, only treat operations with explicit codegen bodies as invokable.
 		// This avoids attempting execution where no semantics exist.
-		const auto ann = op->getEAnnotation("http://tu-ilmenau.de/see/codegen");
+		const auto ann = op->getEAnnotation("http://tu-ilmenau.de/sse/codegen");
 		if(!ann) return false;
 
 		const auto details = ann->getDetails();

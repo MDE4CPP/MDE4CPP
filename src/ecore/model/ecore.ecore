@@ -16,7 +16,7 @@
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="source" eType="#//EString"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="eModelElement" eType="#//EModelElement"
         transient="true" resolveProxies="false" eOpposite="#//EModelElement/eAnnotations">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="isContainerAttribute" value="true"/>
       </eAnnotations>
     </eStructuralFeatures>
@@ -38,67 +38,67 @@
       <details key="constraints" value="InterfaceIsAbstract AtMostOneID UniqueFeatureNames UniqueOperationSignatures NoCircularSuperTypes WellFormedMapEntryClass ConsistentSuperTypes DisjointFeatureAndOperationSignatures"/>
     </eAnnotations>
     <eOperations name="isSuperTypeOf" eType="#//EBoolean">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="if(someClass.get() == this)&#xA;&#x9;{&#xA;&#x9;&#x9;return true;&#xA;&#x9;}&#xA;&#x9;std::shared_ptr&lt;Bag&lt;ecore::EClass>> list = someClass->getEAllSuperTypes();&#xA;    for(const std::shared_ptr&lt;ecore::EClass>&amp; index: *list)&#xA;    {&#xA;&#x9;    if ((index).get()==this) return true;&#xA;    }&#xA;&#xA;    return false;"/>
         <details key="const"/>
       </eAnnotations>
       <eParameters name="someClass" eType="#//EClass"/>
     </eOperations>
     <eOperations name="getFeatureCount" eType="#//EInt">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="return getEAllStructuralFeatures()->size();"/>
         <details key="const"/>
       </eAnnotations>
     </eOperations>
     <eOperations name="getEStructuralFeature" eType="#//EStructuralFeature">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="std::shared_ptr&lt;Bag&lt;ecore::EStructuralFeature>>  eAllFeat = getEAllStructuralFeatures();&#xA;    return featureID >=0 &amp;&amp; featureID &lt; (int) eAllFeat->size() ? eAllFeat->at(featureID): nullptr;"/>
         <details key="const"/>
       </eAnnotations>
       <eParameters name="featureID" eType="#//EInt"/>
     </eOperations>
     <eOperations name="getFeatureID" eType="#//EInt">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="std::shared_ptr&lt;Bag&lt;EStructuralFeature>> eAllFeat = getEAllStructuralFeatures();&#xA;    int index = feature->getFeatureID();&#xA;    &#xA;    if(index != -1)&#xA;    {&#xA;        index = 0;&#xA;        for(const std::shared_ptr&lt;EStructuralFeature>&amp; iter: *eAllFeat)&#xA;        {&#xA;           if (feature == iter)&#xA;           {&#xA;               return index;&#xA;           }&#xA;           index++;&#xA;        }&#xA;    }&#xA;    return -1;"/>
         <details key="const"/>
       </eAnnotations>
       <eParameters name="feature" eType="#//EStructuralFeature"/>
     </eOperations>
     <eOperations name="getEStructuralFeature" eType="#//EStructuralFeature">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="    std::shared_ptr&lt;Bag&lt;EStructuralFeature>> eAllFeat = getEAllStructuralFeatures();&#xA;    for(const std::shared_ptr&lt;EStructuralFeature>&amp; f: *eAllFeat)&#xA;    {&#xA;        if(f->getName()==featureName)&#xA;        {&#xA;            return f;&#xA;        }&#xA;    }&#xA;&#xA;    return nullptr;"/>
         <details key="const"/>
       </eAnnotations>
       <eParameters name="featureName" eType="#//EString"/>
     </eOperations>
     <eOperations name="getOperationCount" eType="#//EInt">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="return getEAllOperations()->size();"/>
         <details key="const"/>
       </eAnnotations>
     </eOperations>
     <eOperations name="getEOperation" eType="#//EOperation">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="std::shared_ptr&lt;Bag&lt;ecore::EOperation>> eAllOps = getEAllOperations();&#xA;&#xA;    std::shared_ptr&lt;ecore::EOperation> operation;&#xA;    Bag&lt;ecore::EOperation>::iterator iter = eAllOps->begin();&#xA;    &#xA;    while (iter != eAllOps->end())&#xA;    {&#xA;        operation = *iter;&#xA;        if (operation->getOperationID() == operationID)&#xA;            return operation;&#xA;        iter++;&#xA;    }&#xA;    &#xA;    return nullptr;"/>
         <details key="const"/>
       </eAnnotations>
       <eParameters name="operationID" eType="#//EInt"/>
     </eOperations>
     <eOperations name="getOperationID" eType="#//EInt">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="std::shared_ptr&lt;Bag&lt;ecore::EOperation>> eAllOps = getEAllOperations();&#xA;    int index = operation->getOperationID();&#xA;    &#xA;    if(index != -1)&#xA;    {&#xA;        index = 0;&#xA;        for(const std::shared_ptr&lt;ecore::EOperation>&amp; iter: *eAllOps)&#xA;        {&#xA;           if (operation == iter)&#xA;           {&#xA;               return index;&#xA;           }&#xA;           index++;&#xA;        }&#xA;    }&#xA;    return -1;"/>
         <details key="const"/>
       </eAnnotations>
       <eParameters name="operation" eType="#//EOperation"/>
     </eOperations>
     <eOperations name="getOverride" eType="#//EOperation">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="const"/>
       </eAnnotations>
       <eParameters name="operation" eType="#//EOperation"/>
     </eOperations>
     <eOperations name="getFeatureType" eType="#//EGenericType">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="const"/>
       </eAnnotations>
       <eParameters name="feature" eType="#//EStructuralFeature"/>
@@ -119,7 +119,7 @@
     <eStructuralFeatures xsi:type="ecore:EReference" name="eAllAttributes" upperBound="-1"
         eType="#//EAttribute" changeable="false" volatile="true" transient="true"
         derived="true">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="getterBody" value="    std::shared_ptr&lt;Bag&lt;ecore::EAttribute>> eAllAttributes(new Bag&lt;ecore::EAttribute>());&#xA;&#xA;    const std::shared_ptr&lt;Bag&lt;ecore::EAttribute>>&amp; attributeList = this->getEAttributes();&#xA;    eAllAttributes->insert(eAllAttributes->end(), attributeList->begin(), attributeList->end());&#xA;    const std::shared_ptr&lt;Bag&lt;EClass>>&amp; classList = this->getESuperTypes();&#xA;    for (const std::shared_ptr&lt;EClass>&amp; c : *classList)&#xA;    {&#xA;        std::shared_ptr&lt;Bag&lt;EAttribute>> attributeList = c->getEAllAttributes();&#xA;        eAllAttributes->insert(eAllAttributes->end(), attributeList->begin(), attributeList->end());&#xA;    }&#xA;    return eAllAttributes;"/>
         <details key="suppressConstRefReturn"/>
       </eAnnotations>
@@ -127,7 +127,7 @@
     <eStructuralFeatures xsi:type="ecore:EReference" name="eAllReferences" upperBound="-1"
         eType="#//EReference" changeable="false" volatile="true" transient="true"
         derived="true">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="getterBody" value="    std::shared_ptr&lt;Bag&lt;ecore::EReference>> eAllReferences(new Bag&lt;ecore::EReference>());&#xA;&#xA;    const std::shared_ptr&lt;Bag&lt;ecore::EReference>>&amp; referenceList = this->getEReferences();&#xA;    eAllReferences->insert(eAllReferences->end(), referenceList->begin(), referenceList->end());&#xA;    const std::shared_ptr&lt;Bag&lt;EClass>>&amp; classList = this->getESuperTypes();&#xA;    for(const std::shared_ptr&lt;EClass>&amp; c : *classList)&#xA;    {&#xA;        std::shared_ptr&lt;Bag&lt;EReference>> referenceList = c->getEAllReferences();&#xA;        eAllReferences->insert(eAllReferences->end(), referenceList->begin(), referenceList->end());&#xA;    }&#xA;    return eAllReferences;"/>
         <details key="suppressConstRefReturn"/>
       </eAnnotations>
@@ -146,7 +146,7 @@
     <eStructuralFeatures xsi:type="ecore:EReference" name="eAllOperations" upperBound="-1"
         eType="#//EOperation" changeable="false" volatile="true" transient="true"
         derived="true">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="getterBody" value="std::shared_ptr&lt;Bag&lt;ecore::EOperation>> eAllOperations(new Bag&lt;ecore::EOperation> () );&#xA;&#xA;    const std::shared_ptr&lt;Bag&lt;ecore::EOperation>>&amp; operationList = this->getEOperations();&#xA;    eAllOperations->insert(eAllOperations->end(), operationList->begin(), operationList->end());&#xA;    const std::shared_ptr&lt;Bag&lt;EClass>>&amp; classList = this->getESuperTypes();&#xA;    for (const std::shared_ptr&lt;EClass>&amp; c : *classList)&#xA;    {&#xA;    &#x9;std::shared_ptr&lt;Bag&lt;EOperation>> operationList = c->getEAllOperations();&#xA;        eAllOperations->insert(eAllOperations->end(), operationList->begin(), operationList->end());&#xA;    }&#xA;    return eAllOperations;"/>
         <details key="suppressConstRefReturn"/>
       </eAnnotations>
@@ -154,14 +154,14 @@
     <eStructuralFeatures xsi:type="ecore:EReference" name="eAllStructuralFeatures"
         upperBound="-1" eType="#//EStructuralFeature" changeable="false" volatile="true"
         transient="true" derived="true">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="getterBody" value="std::shared_ptr&lt;Bag&lt;ecore::EStructuralFeature>> eAllStructuralFeatures( new Bag&lt;ecore::EStructuralFeature> ());&#xA;&#xA;    const std::shared_ptr&lt;Bag&lt;EStructuralFeature>>&amp; featureList = this->getEStructuralFeatures();&#xA;    eAllStructuralFeatures->insert(eAllStructuralFeatures->end(), featureList->begin(), featureList->end());&#xA;    const std::shared_ptr&lt;Bag&lt;EClass>>&amp; classList = this->getESuperTypes();&#xA;    for (const std::shared_ptr&lt;EClass>&amp; c : *classList)&#xA;    {&#xA;    &#x9;std::shared_ptr&lt;Bag&lt;EStructuralFeature>> featureList = c->getEAllStructuralFeatures();&#xA;        eAllStructuralFeatures->insert(eAllStructuralFeatures->end(), featureList->begin(), featureList->end());&#xA;    }&#xA;    return eAllStructuralFeatures;"/>
         <details key="suppressConstRefReturn"/>
       </eAnnotations>
     </eStructuralFeatures>
     <eStructuralFeatures xsi:type="ecore:EReference" name="eAllSuperTypes" upperBound="-1"
         eType="#//EClass" changeable="false" volatile="true" transient="true" derived="true">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="getterBody" value="std::shared_ptr&lt;Bag&lt;ecore::EClass>> eAllSuperTypes(new Bag&lt;ecore::EClass>  ());&#xA;&#xA;&#x9;const std::shared_ptr&lt;Bag&lt;EClass>>&amp; classList = this->getESuperTypes();&#xA;    eAllSuperTypes->insert(eAllSuperTypes->end(), classList->begin(), classList->end());&#xA;    for (const std::shared_ptr&lt;EClass>&amp; c : *classList)&#xA;    {&#xA;    &#x9;std::shared_ptr&lt;Bag&lt;EClass>> classList = c->getEAllSuperTypes();&#xA;        eAllSuperTypes->insert(eAllSuperTypes->end(), classList->begin(), classList->end());&#xA;    }&#xA;    return eAllSuperTypes;"/>
         <details key="suppressConstRefReturn"/>
       </eAnnotations>
@@ -192,13 +192,13 @@
       <details key="archetype" value="Description"/>
     </eAnnotations>
     <eOperations name="isInstance" eType="#//EBoolean">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="const"/>
       </eAnnotations>
       <eParameters name="object" eType="#//EJavaObject"/>
     </eOperations>
     <eOperations name="getClassifierID" eType="#//EInt">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="return getMetaElementID();"/>
       </eAnnotations>
     </eOperations>
@@ -226,7 +226,7 @@
     </eStructuralFeatures>
     <eStructuralFeatures xsi:type="ecore:EReference" name="ePackage" eType="#//EPackage"
         changeable="false" transient="true" eOpposite="#//EPackage/eClassifiers">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="isContainerAttribute" value="true"/>
       </eAnnotations>
     </eStructuralFeatures>
@@ -242,21 +242,21 @@
       <details key="constraints" value="UniqueEnumeratorNames UniqueEnumeratorLiterals"/>
     </eAnnotations>
     <eOperations name="getEEnumLiteral" eType="#//EEnumLiteral">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="    for (const std::shared_ptr&lt;EEnumLiteral>&amp; e : *getELiterals())&#xA;    {&#xA;        if(e->getName()==name)&#xA;        {&#xA;            return e;&#xA;        }&#xA;    }&#xA;    return std::shared_ptr&lt;ecore::EEnumLiteral>();"/>
         <details key="const"/>
       </eAnnotations>
       <eParameters name="name" eType="#//EString"/>
     </eOperations>
     <eOperations name="getEEnumLiteral" eType="#//EEnumLiteral">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="    for (const std::shared_ptr&lt;EEnumLiteral>&amp; e : *getELiterals())&#xA;    {&#xA;        if(e->getValue()==value)&#xA;        {&#xA;            return e;&#xA;        }&#xA;    }&#xA;    return std::shared_ptr&lt;ecore::EEnumLiteral>();&#xA;"/>
         <details key="const"/>
       </eAnnotations>
       <eParameters name="value" eType="#//EInt"/>
     </eOperations>
     <eOperations name="getEEnumLiteralByLiteral" eType="#//EEnumLiteral">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="    for (const std::shared_ptr&lt;EEnumLiteral>&amp; e : *getELiterals())&#xA;    {&#xA;        if(e->getLiteral()==literal)&#xA;        {&#xA;            return e;&#xA;        }&#xA;    }&#xA;    return std::shared_ptr&lt;ecore::EEnumLiteral>  ();"/>
         <details key="const"/>
       </eAnnotations>
@@ -274,30 +274,30 @@
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="literal" eType="#//EString"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="eEnum" eType="#//EEnum"
         changeable="false" transient="true" resolveProxies="false" eOpposite="#//EEnum/eLiterals">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="isContainerAttribute" value="true"/>
       </eAnnotations>
     </eStructuralFeatures>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="EFactory" eSuperTypes="#//EModelElement">
-    <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+    <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
       <details key="implIncludes" value="#include &quot;ecore/EObjectContainer.hpp&quot;&#xA;#include &quot;ecore/EObjectAny.hpp&quot;&#xA;#include &quot;ecore/EReference.hpp&quot;&#xA;#include &quot;ecore/EOperation.hpp&quot;&#xA;"/>
     </eAnnotations>
     <eOperations name="create" eType="#//EObject">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="const"/>
       </eAnnotations>
       <eParameters name="eClass" eType="#//EClass"/>
     </eOperations>
     <eOperations name="createFromString" eType="#//EJavaObject">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="const"/>
       </eAnnotations>
       <eParameters name="eDataType" eType="#//EDataType"/>
       <eParameters name="literalValue" eType="#//EString"/>
     </eOperations>
     <eOperations name="convertToString" eType="#//EString">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="const"/>
         <details key="body" value="std::ostringstream returnStringStream;&#xA;bool handled=false;&#xA;if(!instanceValue->isEmpty())&#xA;{&#xA;&#x9;if(instanceValue->isContainer())&#xA;&#x9;{&#xA;&#x9;&#x9;try&#xA;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;switch (instanceValue->getTypeId())&#xA;&#x9;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;&#x9;case ecore::ecorePackage::EOBJECT_CLASS:&#xA;&#x9;&#x9;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;std::shared_ptr&lt;Bag&lt;ecore::EObject>> eObjectBag;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;try&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;eObjectBag= instanceValue->get&lt;std::shared_ptr&lt;Bag&lt;ecore::EObject>>>(); //throws exception&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;returnStringStream &lt;&lt; &quot;&lt;Bag&lt;EObject>> size: &quot; &lt;&lt; eObjectBag->size() &lt;&lt;std::endl;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;catch(...)&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;std::shared_ptr&lt;ecore::EcoreContainerAny> anyObjectBag = std::dynamic_pointer_cast&lt;ecore::EcoreContainerAny>(instanceValue);&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;if(nullptr!=anyObjectBag)// ecore::EcoreContainerAny?&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;eObjectBag=anyObjectBag->getAsEObjectContainer();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;returnStringStream &lt;&lt; &quot;&lt;ecore::EcoreContainerAny&lt;EObject>> size: &quot; &lt;&lt; eObjectBag->size() &lt;&lt;std::endl;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;else&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;returnStringStream &lt;&lt; &quot;An EObject Container&quot;;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;if(nullptr!=eObjectBag)&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;for(const std::shared_ptr&lt;ecore::EObject>&amp; object: *eObjectBag)&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;{&#x9;// recursive Call of convertToString via new Any EObject Value&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;returnStringStream &lt;&lt; &quot;\t&quot;&lt;&lt; convertToString(eDataType,eAny(object,ecore::ecorePackage::EOBJECT_CLASS,false));&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;handled = true; break;&#xA;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;case ecore::ecorePackage::EOBJECTCONTAINER_CLASS:&#xA;&#x9;&#x9;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;std::shared_ptr&lt;ecore::EObjectContainer> eObjectContainer = instanceValue->get&lt;std::shared_ptr&lt;ecore::EObjectContainer>>();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;std::shared_ptr&lt;Bag&lt;ecore::EObject>> eObjectBag =  eObjectContainer->getContainer();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;returnStringStream &lt;&lt; &quot;&lt;EObjectContainer> size: &quot; &lt;&lt; eObjectBag->size() &lt;&lt;std::endl;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;for(const std::shared_ptr&lt;ecore::EObject>&amp; object: *eObjectBag)&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;{&#x9;// recursive Call of convertToString via new Any EObject Value&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;returnStringStream &lt;&lt; &quot;\t&quot;&lt;&lt;convertToString(eDataType,eAny(object,ecore::ecorePackage::EOBJECT_CLASS,false));&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;handled = true; break;&#xA;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;default:&#xA;&#x9;&#x9;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;std::shared_ptr&lt;ecore::EcoreContainerAny> anyObjectBag = std::dynamic_pointer_cast&lt;ecore::EcoreContainerAny>(instanceValue);&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;if(nullptr!=anyObjectBag)// ecore::EcoreContainerAny?&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;std::shared_ptr&lt;Bag&lt;ecore::EObject>> eObjectBag=anyObjectBag->getAsEObjectContainer();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;returnStringStream &lt;&lt; &quot;&lt;ecore::EcoreContainerAny> size: &quot; &lt;&lt; eObjectBag->size() &lt;&lt;std::endl;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;for(const std::shared_ptr&lt;ecore::EObject>&amp; object: *eObjectBag)&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;{&#x9;// recursive Call of convertToString via new Any EObject Value&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;returnStringStream &lt;&lt; &quot;\t&quot;&lt;&lt;convertToString(eDataType,eAny(object,ecore::ecorePackage::EOBJECT_CLASS,false));&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;handled = true; break;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;else // last supported type bag&lt;Any>&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;std::shared_ptr&lt;Bag&lt;Any>> anyBag = instanceValue->get&lt;std::shared_ptr&lt;Bag&lt;Any>>>();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;unsigned int size=anyBag->size();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;returnStringStream &lt;&lt; &quot;&lt;Bag&lt;Any>> size: &quot; &lt;&lt; size&lt;&lt;std::endl;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;for(unsigned int i = 0; i &lt; size; i++)&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;returnStringStream &lt;&lt; &quot;\t&quot;&lt;&lt; convertToString(eDataType, anyBag->at(i));&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;returnStringStream &lt;&lt; std::endl;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;handled = true; break;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;}&#xA;&#x9;&#x9;catch(...)&#xA;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;returnStringStream &lt;&lt;&quot;&quot;&lt;&lt;std::endl;&#xA;&#x9;&#x9;}&#xA;&#x9;}&#xA;&#x9;else&#xA;&#x9;{&#xA;&#x9;&#x9;try&#xA;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;switch(instanceValue->getTypeId())&#xA;&#x9;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;&#x9;case ecore::ecorePackage::EOBJECT_CLASS: // unknown or primitive type&#xA;&#x9;&#x9;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;std::shared_ptr&lt;ecore::EObject> aObject = instanceValue->get&lt;std::shared_ptr&lt;ecore::EObject>>();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;std::shared_ptr&lt;ecore::ENamedElement> eNamedElement= std::dynamic_pointer_cast&lt;ecore::ENamedElement>(aObject);&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;if(nullptr != eNamedElement)&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;returnStringStream &lt;&lt; &quot;name:&quot;&lt;&lt; eNamedElement->getName() &lt;&lt; &quot; :&quot; ;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;else&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;returnStringStream &lt;&lt; &quot;&lt;EObject>:&quot;;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;std::shared_ptr&lt;Any> content = aObject->eAllContents();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;returnStringStream &lt;&lt; convertToString(eDataType,content);&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;handled = true; break;&#xA;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;case ecore::ecorePackage::ECLASS_CLASS:&#xA;&#x9;&#x9;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;std::shared_ptr&lt;ecore::EClass> aValue = instanceValue->get&lt;std::shared_ptr&lt;ecore::EClass>>();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;returnStringStream &lt;&lt; &quot;&lt;EClass>:&quot; &lt;&lt; aValue->getName() &lt;&lt; &quot;:&quot;&lt;&lt; aValue->getName()&lt;&lt;std::endl;&#xA;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;std::shared_ptr&lt;Subset&lt;ecore::EAttribute, ecore::EStructuralFeature>> attributes = aValue->getEAttributes();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;returnStringStream &lt;&lt; convertToString(nullptr, eEcoreContainerAny(attributes,ecore::ecorePackage::EATTRIBUTE_CLASS));&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;std::shared_ptr&lt;Subset&lt;ecore::EReference, ecore::EStructuralFeature>> references = aValue->getEReferences();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;returnStringStream &lt;&lt; convertToString(nullptr, eEcoreContainerAny(references,ecore::ecorePackage::EREFERENCE_CLASS));&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;handled = true; break;&#xA;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;case ecore::ecorePackage::EOBJECTANY_CLASS:&#xA;&#x9;&#x9;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;std::shared_ptr&lt;ecore::EObjectAny> eObjectAny=nullptr;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;try&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;std::shared_ptr&lt;ecore::EObject> aObject = instanceValue->get&lt;std::shared_ptr&lt;ecore::EObject>>();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;eObjectAny = std::dynamic_pointer_cast&lt;ecore::EObjectAny>(aObject);&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;catch(...) // 2. try&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;std::shared_ptr&lt;ecore::EObjectAny> eObjectAny= instanceValue->get&lt;std::shared_ptr&lt;ecore::EObjectAny>>();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;// recursive Call of convertToString via new Any EObject Value&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;if(nullptr!=eObjectAny)&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;returnStringStream &lt;&lt; &quot;Any: &quot; &lt;&lt; convertToString(nullptr, eObjectAny->getAny());&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;handled = true;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;break;&#xA;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;case ecore::ecorePackage::EATTRIBUTE_CLASS:&#xA;&#x9;&#x9;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;std::shared_ptr&lt;ecore::EAttribute> aValue =nullptr;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;try&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;std::shared_ptr&lt;ecore::EObject> aObject = instanceValue->get&lt;std::shared_ptr&lt;ecore::EObject>>();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;aValue = std::dynamic_pointer_cast&lt;ecore::EAttribute>(aObject);&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;catch(...)// 2. try&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;aValue = instanceValue->get&lt;std::shared_ptr&lt;ecore::EAttribute>>();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;if(nullptr!=aValue)&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;if(aValue->getUpperBound() > 1 || aValue->getUpperBound() &lt; 0){&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;returnStringStream &lt;&lt; &quot;&lt;EAttribute>:&quot; + aValue->getName() &lt;&lt; &quot;:&quot; &lt;&lt;  aValue->getEType()->getName() &lt;&lt; &quot;[&quot; &lt;&lt; std::to_string(aValue->getLowerBound()) &lt;&lt; &quot;..*]&quot; &lt;&lt; std::endl;}&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;else{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;returnStringStream &lt;&lt; &quot;&lt;EAttribute>:&quot; + aValue->getName() &lt;&lt; &quot;:&quot; &lt;&lt; aValue->getEType()->getName() &lt;&lt; &quot;[&quot; &lt;&lt;  std::to_string(aValue->getLowerBound()) &lt;&lt; &quot;..&quot; &lt;&lt; std::to_string(aValue->getUpperBound()) &lt;&lt; &quot;]&quot; &lt;&lt; std::endl;}&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;handled = true;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;break;&#xA;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;case ecore::ecorePackage::EREFERENCE_CLASS:&#xA;&#x9;&#x9;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;std::shared_ptr&lt;ecore::EReference> aValue = nullptr;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;try&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;std::shared_ptr&lt;ecore::EObject> aObject = instanceValue->get&lt;std::shared_ptr&lt;ecore::EObject>>();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;aValue = std::dynamic_pointer_cast&lt;ecore::EReference>(aObject);&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;catch(...)// 2. try&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;aValue = instanceValue->get&lt;std::shared_ptr&lt;ecore::EReference>>();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;if(nullptr!=aValue)&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;if(aValue->getUpperBound() > 1 || aValue->getUpperBound() &lt; 0){&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;returnStringStream &lt;&lt; &quot;&lt;EReference>:&quot; &lt;&lt; aValue->getName() &lt;&lt; &quot;:&quot;&lt;&lt; aValue->getEType()->getName()&lt;&lt; &quot;[&quot; &lt;&lt; std::to_string(aValue->getLowerBound()) &lt;&lt; &quot;..*]&quot; &lt;&lt;std::endl;}&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;else{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;returnStringStream &lt;&lt; &quot;&lt;EReference>:&quot; &lt;&lt; aValue->getName() &lt;&lt; &quot;:&quot;&lt;&lt; aValue->getEType()->getName()&lt;&lt; &quot;[&quot; &lt;&lt;  std::to_string(aValue->getLowerBound()) &lt;&lt; &quot;..&quot; &lt;&lt; std::to_string(aValue->getUpperBound()) &lt;&lt; &quot;]&quot; &lt;&lt; std::endl;}&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;handled = true;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;break;&#xA;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;case ecore::ecorePackage::ESTRUCTURALFEATURE_CLASS:&#xA;&#x9;&#x9;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;std::shared_ptr&lt;ecore::EStructuralFeature> aValue =nullptr;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;try&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;std::shared_ptr&lt;ecore::EObject> aObject = instanceValue->get&lt;std::shared_ptr&lt;ecore::EObject>>();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;aValue = std::dynamic_pointer_cast&lt;ecore::EStructuralFeature>(aObject);&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;catch(...)// 2. try&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;aValue= instanceValue->get&lt;std::shared_ptr&lt;ecore::EStructuralFeature>>();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;if(nullptr!=aValue)&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;if(aValue->getUpperBound() > 1 || aValue->getUpperBound() &lt; 0){&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;returnStringStream &lt;&lt; &quot;&lt;EStructuralFeature>:&quot; &lt;&lt; aValue->getName() &lt;&lt; &quot;:&quot;&lt;&lt; aValue->getEType()->getName()&lt;&lt; &quot;[&quot; &lt;&lt; std::to_string(aValue->getLowerBound()) &lt;&lt; &quot;..*]&quot; &lt;&lt;std::endl;}&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;else{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;returnStringStream &lt;&lt; &quot;&lt;EStructuralFeature>:&quot; &lt;&lt; aValue->getName() &lt;&lt; &quot;:&quot;&lt;&lt; aValue->getEType()->getName()&lt;&lt; &quot;[&quot; &lt;&lt;  std::to_string(aValue->getLowerBound()) &lt;&lt; &quot;..&quot; &lt;&lt; std::to_string(aValue->getUpperBound()) &lt;&lt; &quot;]&quot; &lt;&lt; std::endl;}&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;handled = true;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;break;&#xA;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;case ecore::ecorePackage::EOPERATION_CLASS:&#xA;&#x9;&#x9;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;std::shared_ptr&lt;ecore::EOperation> aValue = nullptr;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;try&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;std::shared_ptr&lt;ecore::EObject> aObject = instanceValue->get&lt;std::shared_ptr&lt;ecore::EObject>>();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;aValue = std::dynamic_pointer_cast&lt;ecore::EOperation>(aObject);&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;catch(...)// 2. try&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;aValue = instanceValue->get&lt;std::shared_ptr&lt;ecore::EOperation>>();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;if(nullptr!=aValue)&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;if(aValue->getUpperBound() > 1 || aValue->getUpperBound() &lt; 0){&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;returnStringStream &lt;&lt; &quot;&lt;EOperation>:&quot; &lt;&lt; aValue->getName() &lt;&lt; &quot;(...):&quot;&lt;&lt; aValue->getEType()->getName()&lt;&lt; &quot;[&quot; &lt;&lt; std::to_string(aValue->getLowerBound()) &lt;&lt; &quot;..*]&quot; &lt;&lt;std::endl;}&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;else{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;returnStringStream &lt;&lt; &quot;&lt;EOperation>:&quot; &lt;&lt; aValue->getName() &lt;&lt; &quot;(...):&quot;&lt;&lt; aValue->getEType()->getName()&lt;&lt; &quot;[&quot; &lt;&lt;  std::to_string(aValue->getLowerBound()) &lt;&lt; &quot;..&quot; &lt;&lt; std::to_string(aValue->getUpperBound()) &lt;&lt; &quot;]&quot; &lt;&lt;std::endl;}&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;handled = true;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;break;&#xA;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;case ecore::ecorePackage::EOBJECTCONTAINER_CLASS:&#xA;&#x9;&#x9;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;std::shared_ptr&lt;ecore::EObjectAny> eObjectAny=nullptr;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;try&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;std::shared_ptr&lt;ecore::EObjectContainer> eObjectContainer = instanceValue->get&lt;std::shared_ptr&lt;ecore::EObjectContainer>>();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;std::shared_ptr&lt;Bag&lt;ecore::EObject>> eObjectBag =  eObjectContainer->getContainer();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;returnStringStream &lt;&lt; &quot;&lt;EObjectContainer> size: &quot; &lt;&lt; eObjectBag->size() &lt;&lt;std::endl;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;for(const std::shared_ptr&lt;ecore::EObject>&amp; object: *eObjectBag)&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;{&#x9;// recursive Call of convertToString via new Any EObject Value&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;returnStringStream &lt;&lt; &quot;\tType: &quot;&lt;&lt;object->eClass()->getName()&lt;&lt;std::endl;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;handled = true;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;catch(...) // 2. try&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;std::shared_ptr&lt;ecore::EObject> eObject = instanceValue->get&lt;std::shared_ptr&lt;ecore::EObject>>();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;std::shared_ptr&lt;ecore::EObjectContainer> eObjectContainer=std::dynamic_pointer_cast&lt;ecore::EObjectContainer>(eObject);&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;if(nullptr!=eObjectContainer)&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;std::shared_ptr&lt;Bag&lt;ecore::EObject>> eObjectBag =  eObjectContainer->getContainer();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;returnStringStream &lt;&lt; &quot;&lt;EObjectContainer> size: &quot; &lt;&lt; eObjectBag->size() &lt;&lt;std::endl;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;for(const std::shared_ptr&lt;ecore::EObject>&amp; object: *eObjectBag)&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;{&#x9;// recursive Call of convertToString via new Any EObject Value&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;returnStringStream &lt;&lt; &quot;\tType:&quot;&lt;&lt;object->eClass()->getName()&lt;&lt;std::endl;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;handled = true;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;break;&#xA;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;//bool&#xA;&#x9;&#x9;&#x9;&#x9;case ecore::ecorePackage::EBOOLEANOBJECT_CLASS:&#xA;&#x9;&#x9;&#x9;&#x9;case ecore::ecorePackage::EBOOLEAN_CLASS:&#xA;&#x9;&#x9;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;bool result = instanceValue->get&lt;bool>();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;returnStringStream &lt;&lt; result &lt;&lt; std::endl;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;handled = true; break;&#xA;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;//char&#xA;&#x9;&#x9;&#x9;&#x9;case ecore::ecorePackage::EBYTE_CLASS:&#xA;&#x9;&#x9;&#x9;&#x9;case ecore::ecorePackage::EBYTEARRAY_CLASS:&#xA;&#x9;&#x9;&#x9;&#x9;case ecore::ecorePackage::EBYTEOBJECT_CLASS:&#xA;&#x9;&#x9;&#x9;&#x9;case ecore::ecorePackage::ECHARACTEROBJECT_CLASS:&#xA;&#x9;&#x9;&#x9;&#x9;case ecore::ecorePackage::ECHAR_CLASS:&#xA;&#x9;&#x9;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;int result = instanceValue->get&lt;char>();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;returnStringStream &lt;&lt; result &lt;&lt; std::endl;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;handled = true; break;&#xA;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;//int&#xA;&#x9;&#x9;&#x9;&#x9;case ecore::ecorePackage::EDATE_CLASS:&#xA;&#x9;&#x9;&#x9;&#x9;case ecore::ecorePackage::ERESOURCE_CLASS:&#xA;&#x9;&#x9;&#x9;&#x9;case ecore::ecorePackage::EINTEGEROBJECT_CLASS:&#xA;&#x9;&#x9;&#x9;&#x9;case ecore::ecorePackage::EBIGINTEGER_CLASS:&#xA;&#x9;&#x9;&#x9;&#x9;case ecore::ecorePackage::ESHORT_CLASS:&#xA;&#x9;&#x9;&#x9;&#x9;case ecore::ecorePackage::ESHORTOBJECT_CLASS:&#xA;&#x9;&#x9;&#x9;&#x9;case ecore::ecorePackage::EINT_CLASS:&#xA;&#x9;&#x9;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;int result = instanceValue->get&lt;int>();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;returnStringStream &lt;&lt; result &lt;&lt; std::endl;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;handled = true; break;&#xA;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;//long&#xA;&#x9;&#x9;&#x9;&#x9;case ecore::ecorePackage::ELONGOBJECT_CLASS:&#xA;&#x9;&#x9;&#x9;&#x9;case ecore::ecorePackage::ELONG_CLASS:&#xA;&#x9;&#x9;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;int result = instanceValue->get&lt;long>();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;returnStringStream &lt;&lt; result &lt;&lt; std::endl;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;handled = true; break;&#xA;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;//float&#xA;&#x9;&#x9;&#x9;&#x9;case ecore::ecorePackage::EFLOATOBJECT_CLASS:&#xA;&#x9;&#x9;&#x9;&#x9;case ecore::ecorePackage::EFLOAT_CLASS:&#xA;&#x9;&#x9;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;int result = instanceValue->get&lt;float>();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;returnStringStream &lt;&lt; result &lt;&lt; std::endl;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;handled = true; break;&#xA;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;//double&#xA;&#x9;&#x9;&#x9;&#x9;case ecore::ecorePackage::EBIGDECIMAL_CLASS:&#xA;&#x9;&#x9;&#x9;&#x9;case ecore::ecorePackage::EDOUBLE_CLASS:&#xA;&#x9;&#x9;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;int result = instanceValue->get&lt;double>();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;returnStringStream &lt;&lt; result &lt;&lt; std::endl;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;handled = true; break;&#xA;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;//std::string&#xA;&#x9;&#x9;&#x9;&#x9;case ecore::ecorePackage::ESTRING_CLASS:&#xA;&#x9;&#x9;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;std::string result = instanceValue->get&lt;std::string>();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;returnStringStream &lt;&lt; result &lt;&lt; std::endl;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;handled = true; break;&#xA;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;case ecore::ecorePackage::EJAVAOBJECT_CLASS:&#xA;&#x9;&#x9;&#x9;&#x9;case ecore::ecorePackage::EENUMERATOR_CLASS:&#xA;&#x9;&#x9;&#x9;&#x9;case ecore::ecorePackage::EDIAGNOSTICCHAIN_CLASS:&#xA;&#x9;&#x9;&#x9;&#x9;case ecore::ecorePackage::ANY_CLASS:&#xA;&#x9;&#x9;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;std::shared_ptr&lt;ecore::EObjectAny> eObjectAny=nullptr;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;try&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;std::shared_ptr&lt;ecore::EObject> aObject = instanceValue->get&lt;std::shared_ptr&lt;ecore::EObject>>();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;eObjectAny = std::dynamic_pointer_cast&lt;ecore::EObjectAny>(aObject);&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;catch(...) // 2. try&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;try&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;eObjectAny= instanceValue->get&lt;std::shared_ptr&lt;ecore::EObjectAny>>();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;catch(...) // 2. last try&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;std::shared_ptr&lt;Any> anAny= instanceValue->get&lt;std::shared_ptr&lt;Any>>();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;returnStringStream &lt;&lt; &quot;Any: &quot; &lt;&lt; convertToString(nullptr, anAny);&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;handled = true;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;// recursive Call of convertToString via new Any EObject Value&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;if(nullptr!=eObjectAny)&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;returnStringStream &lt;&lt; &quot;Any: &quot; &lt;&lt; convertToString(nullptr, eObjectAny->getAny());&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;handled = true;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;break;&#xA;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;default: // unknown or primitive type / or 0--> Try &amp; Error&#xA;&#x9;&#x9;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;break;&#xA;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;}&#xA;&#x9;&#x9;catch (...) { }&#xA;&#x9;&#x9;{&#xA;&#x9;&#x9;}&#xA;&#x9;}&#xA;&#x9;if(false==handled) // last chance try and error&#xA;&#x9;{&#xA;&#x9;&#x9;try {&#xA;&#x9;&#x9;&#x9;bool result = instanceValue->get&lt;bool>();&#xA;&#x9;&#x9;&#x9;returnStringStream &lt;&lt; result &lt;&lt; std::endl;&#xA;&#x9;&#x9;&#x9;return returnStringStream.str();&#xA;&#x9;&#x9;} catch (...) { }&#xA;&#x9;&#x9;try {&#xA;&#x9;&#x9;&#x9;int result = instanceValue->get&lt;int>();&#xA;&#x9;&#x9;&#x9;returnStringStream &lt;&lt; result &lt;&lt; std::endl;&#xA;&#x9;&#x9;&#x9;return returnStringStream.str();&#xA;&#x9;&#x9;} catch (...) { }&#xA;&#x9;&#x9;try {&#xA;&#x9;&#x9;&#x9;std::string result = instanceValue->get&lt;std::string>();&#xA;&#x9;&#x9;&#x9;returnStringStream &lt;&lt; result &lt;&lt; std::endl;&#xA;&#x9;&#x9;&#x9;return returnStringStream.str();&#xA;&#x9;&#x9;} catch (...) { }&#xA;&#x9;&#x9;try {&#xA;&#x9;&#x9;&#x9;double result = instanceValue->get&lt;double>();&#xA;&#x9;&#x9;&#x9;returnStringStream &lt;&lt; result &lt;&lt; std::endl;&#xA;&#x9;&#x9;&#x9;return returnStringStream.str();&#xA;&#x9;&#x9;} catch (...){}&#xA;&#x9;&#x9;try {&#xA;&#x9;&#x9;&#x9;std::string result = instanceValue->get&lt;std::string>();&#xA;&#x9;&#x9;&#x9;returnStringStream &lt;&lt; result &lt;&lt; std::endl;&#xA;&#x9;&#x9;&#x9;return returnStringStream.str();&#xA;&#x9;&#x9;} catch (...){}&#xA;&#x9;&#x9;try {&#xA;&#x9;&#x9;&#x9;std::shared_ptr&lt;Any> any = instanceValue->get&lt;std::shared_ptr&lt;Any>>();&#xA;&#x9;&#x9;&#x9;returnStringStream &lt;&lt; &quot;&lt;Any>:&quot; ;&#xA;&#x9;&#x9;&#x9;returnStringStream &lt;&lt; convertToString(eDataType, any);&#xA;&#x9;&#x9;&#x9;return returnStringStream.str();&#xA;&#x9;&#x9;} catch (...) { }&#xA;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;returnStringStream &lt;&lt; &quot;Any (typeId: &quot; &lt;&lt; instanceValue->getTypeId() &lt;&lt;&quot;)&quot;;&#xA;&#x9;&#x9;&#x9;return returnStringStream.str();&#xA;&#x9;&#x9;}&#xA;&#x9;}&#xA;}&#xA;return returnStringStream.str();"/>
       </eAnnotations>
@@ -309,7 +309,7 @@
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="EModelElement" abstract="true" eSuperTypes="#//EObject">
     <eOperations name="getEAnnotation" eType="#//EAnnotation">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="    for(const std::shared_ptr&lt;EAnnotation>&amp; a : *m_eAnnotations)&#xA;    {&#xA;&#x9;    if(a->getSource()==source)&#xA;&#x9;    {&#xA;&#x9;&#x9;    return a;&#xA;&#x9;    }&#xA;    }&#xA;    return std::shared_ptr&lt;ecore::EAnnotation>();"/>
       </eAnnotations>
       <eParameters name="source" eType="#//EString"/>
@@ -323,55 +323,55 @@
     <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore">
       <details key="constraints" value="WellFormedName"/>
     </eAnnotations>
-    <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+    <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
       <details key="const"/>
     </eAnnotations>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="#//EString"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="EObject">
-    <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+    <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
       <details key="implIncludes" value="#include &quot;ecore/ecoreFactory.hpp&quot;&#xA;#include &quot;ecore/EObjectContainer.hpp&quot;&#xA;#include &quot;ecore/EObjectAny.hpp&quot;"/>
     </eAnnotations>
     <eOperations name="eClass" eType="#//EClass">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="return this->eStaticClass();"/>
         <details key="const"/>
         <details key="forceConstRefReturn"/>
       </eAnnotations>
     </eOperations>
     <eOperations name="eIsProxy" eType="#//EBoolean">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="const"/>
       </eAnnotations>
     </eOperations>
     <eOperations name="eResource" eType="#//EResource">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="const"/>
       </eAnnotations>
     </eOperations>
     <eOperations name="eContainer" eType="#//EObject">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="&#x9;if(auto wp = m_eContainer.lock())&#xA;&#x9;{&#xA;&#x9;&#x9;return wp;&#xA;&#x9;}&#xA;&#x9;return nullptr;"/>
       </eAnnotations>
     </eOperations>
     <eOperations name="eContainingFeature" eType="#//EStructuralFeature">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="const"/>
       </eAnnotations>
     </eOperations>
     <eOperations name="eContainmentFeature" eType="#//EReference">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="const"/>
       </eAnnotations>
     </eOperations>
     <eOperations name="eContents" upperBound="-1" eType="#//EObject">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="const"/>
         <details key="body" value="std::shared_ptr&lt;Bag&lt;ecore::EObject>> returnList=std::make_shared&lt;Bag&lt;ecore::EObject>>();&#xA;&#x9;std::shared_ptr&lt;ecore::EClass> metaClass=this->eClass();&#xA;&#x9;std::shared_ptr&lt;Bag&lt;ecore::EStructuralFeature>> features=metaClass->getEAllStructuralFeatures();&#xA;&#x9;int size = features->size();&#xA;&#x9;for (auto i = 0; i &lt; size; ++i)&#xA;&#x9;{&#xA;&#x9;&#x9;std::shared_ptr&lt;Any> anyValue=this->eGet(features->at(i));&#xA;&#x9;&#x9;if(anyValue->isContainer())&#xA;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;try&#xA;&#x9;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;&#x9;std::shared_ptr&lt;ecore::EcoreContainerAny> bag= std::dynamic_pointer_cast&lt;ecore::EcoreContainerAny>(anyValue);&#xA;&#x9;&#x9;&#x9;&#x9;std::shared_ptr&lt;Bag&lt;EObject>> valueList = bag->getAsEObjectContainer();&#xA;&#x9;&#x9;&#x9;&#x9;if(valueList)&#xA;&#x9;&#x9;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;std::shared_ptr&lt;ecore::EObjectContainer> containerObject= ecore::ecoreFactory::eInstance()->createEObjectContainer();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;containerObject->setContainer(valueList);&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;returnList->push_back(containerObject);&#xA;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;catch(...){}&#xA;&#x9;&#x9;}&#xA;&#x9;&#x9;else&#xA;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;try&#xA;&#x9;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;&#x9;std::shared_ptr&lt;ecore::EObject> value=anyValue->get&lt;std::shared_ptr&lt;ecore::EObject>>();&#xA;&#x9;&#x9;&#x9;&#x9;if(value)&#xA;&#x9;&#x9;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;returnList->push_back(value);&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;continue;&#xA;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;catch(...){}&#xA;&#x9;&#x9;&#x9;//Add as ObjectAny&#xA;&#x9;&#x9;&#x9;std::shared_ptr&lt;EObjectAny> anyObject= ecore::ecoreFactory::eInstance()->createEObjectAny();&#xA;&#x9;&#x9;&#x9;anyObject->setAny(anyValue);&#xA;&#x9;&#x9;&#x9;returnList->push_back(anyObject);;&#xA;&#x9;&#x9;}&#xA;&#x9;}&#xA;&#x9;return returnList;"/>
       </eAnnotations>
     </eOperations>
     <eOperations name="eCrossReferences">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="const"/>
       </eAnnotations>
       <eGenericType eClassifier="#//EEList">
@@ -379,14 +379,14 @@
       </eGenericType>
     </eOperations>
     <eOperations name="eGet" eType="#//EJavaObject">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="return this->eGet(feature,false);"/>
         <details key="const"/>
       </eAnnotations>
       <eParameters name="feature" eType="#//EStructuralFeature"/>
     </eOperations>
     <eOperations name="eGet" eType="#//EJavaObject">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="return this->eGet(feature->getFeatureID(),resolve,false);"/>
         <details key="const"/>
       </eAnnotations>
@@ -394,27 +394,27 @@
       <eParameters name="resolve" eType="#//EBoolean"/>
     </eOperations>
     <eOperations name="eSet">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="this->eSet(feature->getFeatureID(), newValue);"/>
       </eAnnotations>
       <eParameters name="feature" eType="#//EStructuralFeature"/>
       <eParameters name="newValue" eType="#//EJavaObject"/>
     </eOperations>
     <eOperations name="eIsSet" eType="#//EBoolean">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="const"/>
         <details key="body" value="return this->internalEIsSet(feature->getFeatureID());"/>
       </eAnnotations>
       <eParameters name="feature" eType="#//EStructuralFeature"/>
     </eOperations>
     <eOperations name="eUnset">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="const"/>
       </eAnnotations>
       <eParameters name="feature" eType="#//EStructuralFeature"/>
     </eOperations>
     <eOperations name="eInvoke" eType="#//EJavaObject">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="return this->eInvoke(operation->getOperationID(), arguments);"/>
       </eAnnotations>
       <eParameters name="operation" eType="#//EOperation"/>
@@ -425,7 +425,7 @@
       </eParameters>
     </eOperations>
     <eOperations name="eAllContents" lowerBound="1" eType="#//EJavaObject">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="const"/>
         <details key="body" value="std::shared_ptr&lt;Bag&lt;Any>> returnList=std::make_shared&lt;Bag&lt;Any>>();&#xA;&#x9;std::shared_ptr&lt;ecore::EClass> metaClass=this->eClass();&#xA;&#x9;std::shared_ptr&lt;Bag&lt;ecore::EStructuralFeature>> features=metaClass->getEAllStructuralFeatures();&#xA;&#x9;int size = features->size();&#xA;&#x9;for (auto i = 0; i &lt; size; ++i)&#xA;&#x9;{&#xA;&#x9;&#x9;std::shared_ptr&lt;Any> anyValue=this->eGet(features->at(i));&#xA;&#x9;&#x9;if(anyValue)&#xA;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;returnList->push_back(anyValue);&#xA;&#x9;&#x9;}&#xA;&#x9;}&#xA;&#x9;return eAny(returnList,ecore::ecorePackage::ANY_CLASS, true);"/>
       </eAnnotations>
@@ -442,7 +442,7 @@
     </eStructuralFeatures>
     <eStructuralFeatures xsi:type="ecore:EReference" name="eContainer" eType="#//EObject"
         eOpposite="#//EObject/eContentUnion">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="noGetter"/>
         <details key="getterName" value="eContainer"/>
       </eAnnotations>
@@ -452,7 +452,7 @@
       <eAnnotations source="http://sse.tu-ilmenau.de/modelChange">
         <details value="realization of ClassifierID or MetaType-ID for reflection support for ecore, UML and Evore/UML based models"/>
       </eAnnotations>
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="cppType" value="long long"/>
       </eAnnotations>
     </eStructuralFeatures>
@@ -462,12 +462,12 @@
       <details key="constraints" value="UniqueParameterNames UniqueTypeParameterNames NoRepeatingVoid"/>
     </eAnnotations>
     <eOperations name="getOperationID" eType="#//EInt">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="return this->_getID();"/>
       </eAnnotations>
     </eOperations>
     <eOperations name="isOverrideOf" eType="#//EBoolean">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="&#x9;std::shared_ptr&lt;ecore::EClass> containingClass = someOperation->getEContainingClass().lock();&#xA;&#x9;if(nullptr == containingClass)&#xA;&#x9;{&#xA;&#x9;&#x9;std::cerr &lt;&lt; __PRETTY_FUNCTION__ &lt;&lt; &quot; containing class not set.&quot; &lt;&lt; std::endl;&#xA;&#x9;&#x9;return false;&#xA;&#x9;}&#xA;&#xA;&#x9;std::shared_ptr&lt;ecore::EClass> thisContainingClass = getEContainingClass().lock();&#xA;&#x9;if(nullptr == thisContainingClass)&#xA;&#x9;{&#xA;&#x9;&#x9;std::cerr &lt;&lt; __PRETTY_FUNCTION__ &lt;&lt; &quot; thisContainingClass not set.&quot; &lt;&lt; std::endl;&#xA;&#x9;&#x9;return false;&#xA;&#x9;}&#xA;&#xA;&#x9;if (containingClass->isSuperTypeOf(thisContainingClass) &amp;&amp; (someOperation->getName()==getName()))&#xA;    {&#xA;        const std::shared_ptr&lt;Bag&lt;ecore::EParameter>>&amp; parameters = getEParameters();&#xA;        const std::shared_ptr&lt;Bag&lt;ecore::EParameter>>&amp; otherParameters = someOperation->getEParameters();&#xA;        if (parameters->size() == otherParameters->size())&#xA;        {&#xA;&#x9;Bag&lt;EParameter>::iterator parametersIt =  parameters->begin();&#xA;&#x9;Bag&lt;EParameter>::iterator parametersEnd =  parameters->end();&#xA;&#x9;Bag&lt;EParameter>::iterator otherParametersIt = otherParameters->begin();&#xA;&#x9;while(parametersIt != parametersEnd)&#xA;        &#x9;{&#xA;&#x9;&#x9;const std::shared_ptr&lt;EParameter>&amp; parameter = *parametersIt;&#xA;            &#x9;const std::shared_ptr&lt;EParameter>&amp; otherParameter = *otherParametersIt;&#xA;&#xA;                &#x9;if (parameter->getEType().get() != otherParameter->getEType().get())&#xA;          &#x9;&#x9;{&#xA;                    &#x9;&#x9;return false;&#xA;        &#x9;&#x9;}&#xA;&#x9;&#x9;&#xA;&#x9;&#x9;parametersIt++;&#xA;&#x9;&#x9;otherParametersIt++;&#xA;        &#x9;}&#xA;            return true;&#xA;&#x9;}&#xA;}&#xA;&#xA;    return false;"/>
         <details key="const"/>
       </eAnnotations>
@@ -475,7 +475,7 @@
     </eOperations>
     <eStructuralFeatures xsi:type="ecore:EReference" name="eContainingClass" eType="#//EClass"
         changeable="false" transient="true" resolveProxies="false" eOpposite="#//EClass/eOperations">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="isContainerAttribute" value="true"/>
       </eAnnotations>
     </eStructuralFeatures>
@@ -504,11 +504,11 @@
     <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore">
       <details key="constraints" value="WellFormedNsURI WellFormedNsPrefix UniqueSubpackageNames UniqueClassifierNames UniqueNsURIs"/>
     </eAnnotations>
-    <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+    <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
       <details key="shared_this" value="true"/>
     </eAnnotations>
     <eOperations name="getEClassifier" eType="#//EClassifier">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="const std::shared_ptr&lt;Bag&lt;EClassifier>>&amp; classifierList = getEClassifiers();&#xA;    for (const std::shared_ptr&lt;EClassifier>&amp; c : *classifierList)&#xA;    {&#xA;        if(c->getName()==name)&#xA;        {&#xA;            return c;&#xA;        }&#xA;    }&#xA;    return nullptr;"/>
         <details key="const"/>
       </eAnnotations>
@@ -528,7 +528,7 @@
     </eStructuralFeatures>
     <eStructuralFeatures xsi:type="ecore:EReference" name="eSuperPackage" eType="#//EPackage"
         changeable="false" transient="true" eOpposite="#//EPackage/eSubpackages">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="isContainerAttribute" value="true"/>
       </eAnnotations>
     </eStructuralFeatures>
@@ -536,7 +536,7 @@
   <eClassifiers xsi:type="ecore:EClass" name="EParameter" eSuperTypes="#//ETypedElement">
     <eStructuralFeatures xsi:type="ecore:EReference" name="eOperation" eType="#//EOperation"
         changeable="false" transient="true" resolveProxies="false" eOpposite="#//EOperation/eParameters">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="isContainerAttribute" value="true"/>
       </eAnnotations>
     </eStructuralFeatures>
@@ -548,7 +548,7 @@
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="containment" eType="#//EBoolean"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="container" eType="#//EBoolean"
         changeable="false" volatile="true" transient="true" derived="true">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="getterBody" value="if(getEOpposite() != nullptr &amp;&amp; getEOpposite()->isContainment()){&#xA;&#x9;return true;&#xA;}&#xA;return false;"/>
       </eAnnotations>
     </eStructuralFeatures>
@@ -566,7 +566,7 @@
       <details key="constraints" value="ValidDefaultValueLiteral"/>
     </eAnnotations>
     <eOperations name="getFeatureID" eType="#//EInt">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="return this->_getID();"/>
       </eAnnotations>
     </eOperations>
@@ -586,7 +586,7 @@
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="derived" eType="#//EBoolean"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="eContainingClass" eType="#//EClass"
         changeable="false" transient="true" resolveProxies="false" eOpposite="#//EClass/eStructuralFeatures">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="isContainerAttribute" value="true"/>
       </eAnnotations>
     </eStructuralFeatures>
@@ -764,7 +764,7 @@
       <details key="constraints" value="ConsistentType ConsistentBounds ConsistentArguments"/>
     </eAnnotations>
     <eOperations name="isInstance" eType="#//EBoolean">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="const"/>
       </eAnnotations>
       <eParameters name="object" eType="#//EJavaObject"/>
@@ -792,14 +792,14 @@
       <details value="To enable an return of an Bag of EObjects as an EObject"/>
     </eAnnotations>
     <eOperations name="setContainer">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="m_container=container;"/>
       </eAnnotations>
       <eParameters name="container" upperBound="-1" eType="#//EObject"/>
     </eOperations>
     <eStructuralFeatures xsi:type="ecore:EReference" name="container" upperBound="-1"
         eType="#//EObject">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="setterName" value="setContainer"/>
       </eAnnotations>
     </eStructuralFeatures>

@@ -2,7 +2,7 @@
 <ecore:EPackage xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" name="Library_QueryEcore" nsURI="http://www.example.org/Library_QueryEcore"
     nsPrefix="Library_QueryEcore">
-  <eAnnotations source="http://tu-ilmenau.de/see/prepareApplication">
+  <eAnnotations source="http://tu-ilmenau.de/sse/prepareApplication">
     <details key="includes" value="#include &lt;string>&#xA;#include &lt;sstream>&#xA;#include &lt;oclParser/Utilities/OclEcore.h>&#xA;#include &lt;ecore/EObject.hpp>&#xA;#include &lt;ecore/EObjectAny.hpp>&#xA;#include &quot;ecore/EcoreAny.hpp&quot;&#xA;#include &quot;ecore/EcoreContainerAny.hpp&quot;&#xA;#include &lt;ecore/EFactory.hpp>&#xA;#include &lt;ecore/EPackage.hpp>&#xA;#include &lt;ecore/ecorePackage.hpp>&#xA;#include &lt;ecore/EClassifier.hpp>&#xA;#include &lt;ecore/EObjectContainer.hpp>&#xA;#include &lt;ecore/EEnum.hpp>&#xA;#include &lt;ecore/EClass.hpp>&#xA;#include &lt;ecore/EReference.hpp>&#xA;#include &lt;ecore/EOperation.hpp>&#xA;#include &lt;ecore/EAttribute.hpp>&#xA;#include &lt;ecore/EParameter.hpp>&#xA;#include &lt;ecore/EEnumLiteral.hpp>&#xA;#include &lt;ecore/ETypeParameter.hpp>&#xA;#include &lt;ecore/EObjectContainer.hpp>"/>
     <details key="body" value="&#x9;std::shared_ptr&lt;Library_QueryEcore::LibraryModel> libModel=factory->createLibraryModel();&#xA;&#xA;&#x9;std::shared_ptr&lt;Library_QueryEcore::Library> lib1= createTestLibrary(libModel,&quot;TU Ilmenau - University Library&quot;);&#xA;&#x9;std::shared_ptr&lt;Library_QueryEcore::Library> lib2= createTestLibrary(libModel,&quot;FH Schmalkalden - Cellarius University Library Schmalkalden&quot;);&#xA;&#xA;&#x9;std::string enterValue;&#xA;&#xA;&#x9;std::shared_ptr&lt;ecore::EObject> context=libModel;&#xA;&#x9;Clear();&#xA;&#x9;printMainMenu(currentContextNumber);&#xA;&#x9;std::cout &lt;&lt; &quot;Enter an OCL expression or a command:&quot;;&#xA;&#x9;std::string resultString=&quot;&quot;;&#xA;&#x9;std::getline(std::cin, enterValue);&#xA;&#x9;while(enterValue.compare(&quot;x&quot;))&#xA;&#x9;{&#xA;&#x9;&#x9;Clear();&#xA;&#xA;&#x9;&#x9;if(enterValue.size()==1)&#xA;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;if(0==enterValue.compare(&quot;m&quot;))&#xA;&#x9;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;&#x9;currentContextNumber=0;&#xA;&#x9;&#x9;&#x9;&#x9;context=libModel;&#xA;&#x9;&#x9;&#x9;&#x9;resultString =&quot;Context set to Library Model&quot;;&#xA;&#x9;&#x9;&#x9;&#x9;printMainMenu(currentContextNumber);&#xA;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;else&#xA;&#x9;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;&#x9;if(0==enterValue.compare(&quot;i&quot;))&#xA;&#x9;&#x9;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;currentContextNumber=1;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;context=lib1;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;resultString = &quot;Context set to &quot; + lib1->getName();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;printMainMenu(currentContextNumber);&#xA;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;else&#xA;&#x9;&#x9;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;if(0==enterValue.compare(&quot;s&quot;))&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;currentContextNumber=2;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;context=lib2;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;resultString = &quot;Context set to &quot; + lib2->getName();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;printMainMenu(currentContextNumber);&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;else&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;if(0==enterValue.compare(&quot;e&quot;))&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;currentContextNumber=3;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;context=libModel->eClass();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;resultString = &quot;Context set to Metamodel: &quot; + libModel->eClass()->getName();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;printMainMenu(currentContextNumber);&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;else&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;printMainMenu(currentContextNumber);&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;std::cout&lt;&lt; &quot;___________ Result: ___________&quot; &lt;&lt; std::endl;&#xA;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;try&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;int commandNumber=std::stoi(enterValue);&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;if( (commandNumber>=0) &amp;&amp; (commandNumber&lt;=numberOfQueries))&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;try&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;std::string command=std::string(queryList[commandNumber])+&quot;\n&quot;;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;resultString =  std::string(&quot;Query: &quot;) + command ;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;Any anyValue=queryValue(command, context);&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;resultString = resultString  + print(anyValue);&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;catch (std::exception &amp;e) {&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;resultString =  std::string(&quot;exception : &quot;) + e.what();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;catch (...) {&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;resultString = &quot;unknown Error\n&quot;;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;else&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;resultString = &quot;unknown Command\n&quot;;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;catch(...)&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;resultString = &quot;unknown Command\n&quot;;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;}&#xA;&#x9;&#x9;else&#xA;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;try&#xA;&#x9;&#x9;&#x9;{&#xA;&#x9;&#x9;&#x9;&#x9;printMainMenu(currentContextNumber);&#xA;&#x9;&#x9;&#x9;&#x9;std::cout&lt;&lt; &quot;___________ Result: ___________&quot; &lt;&lt; std::endl;&#xA;&#x9;&#x9;&#x9;&#x9;Any anyValue=queryValue(enterValue, context);&#xA;&#x9;&#x9;&#x9;&#x9;resultString =  std::string(&quot;Query: &quot;) + enterValue + &quot;\n&quot;;&#xA;&#x9;&#x9;&#x9;&#x9;resultString = print(anyValue);&#xA;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;catch (std::exception &amp;e) {&#xA;&#x9;&#x9;&#x9;&#x9;resultString =  std::string(&quot;exception : &quot;) + e.what();&#xA;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;catch (...) {&#xA;&#x9;&#x9;&#x9;&#x9;resultString = &quot;unknown Error\n&quot;;&#xA;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;}&#xA;&#x9;&#x9;std::cout&lt;&lt; resultString &lt;&lt; std::endl&lt;&lt; std::endl;&#xA;&#x9;&#x9;std::cout &lt;&lt; &quot;Enter an OCL expression or a command:&quot;;&#xA;&#x9;&#x9;std::getline(std::cin, enterValue);&#xA;&#x9;}"/>
     <details key="library" value="OclParser"/>
@@ -26,22 +26,22 @@
       <eParameters name="b" eType="#//Book"/>
     </eOperations>
     <eOperations name="open">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="    this->setOpened(true);"/>
       </eAnnotations>
     </eOperations>
     <eOperations name="close">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="    this->setOpened(false);"/>
       </eAnnotations>
     </eOperations>
     <eOperations name="closed" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="    return !this->isOpened();"/>
       </eAnnotations>
     </eOperations>
     <eOperations name="calcBookNum" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="m_nbBooks=0;&#xA;&#x9;for(const std::shared_ptr&lt;Book> book: *(m_books))&#xA;&#x9;{&#xA;&#x9;&#x9;m_nbBooks += book->getCopies();&#xA;&#x9;}&#xA;&#x9;return m_nbBooks;"/>
       </eAnnotations>
     </eOperations>
@@ -68,13 +68,13 @@
       <details key="OCL" value="context Book inv: self.copies > 0"/>
     </eAnnotations>
     <eOperations name="addCopies" eType="ecore:EDataType platform:/plugin/org.eclipse.uml2.types/model/Types.ecore#//Integer">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="    m_copies += nbCopies;&#xA;    return m_copies;"/>
       </eAnnotations>
       <eParameters name="nbCopies" eType="ecore:EDataType platform:/plugin/org.eclipse.uml2.types/model/Types.ecore#//Integer"/>
     </eOperations>
     <eOperations name="incrCopies">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="   m_copies++;"/>
       </eAnnotations>
     </eOperations>
@@ -109,7 +109,7 @@
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="LibraryModel">
     <eOperations name="getLib" eType="#//Library">
-      <eAnnotations source="http://tu-ilmenau.de/see/codegen">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
         <details key="body" value="return this->m_libraries->at(index);"/>
       </eAnnotations>
       <eParameters name="index" eType="ecore:EDataType platform:/plugin/org.eclipse.uml2.types/model/Types.ecore#//Integer"/>

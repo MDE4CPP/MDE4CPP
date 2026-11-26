@@ -22,7 +22,7 @@
 [** 
  * keywords for source name and keys of CodeGen annoation
 */]
-[query public sourceNameCodeGen(any : OclAny) : String = 'http://tu-ilmenau.de/see/codegen' /]	[** source name of annotation, which will be evaluated in MDE4CPP project /]
+[query public sourceNameCodeGen(any : OclAny) : String = 'http://tu-ilmenau.de/sse/codegen' /]	[** source name of annotation, which will be evaluated in MDE4CPP project /]
 [query public sourceNameDocGen(any : OclAny) : String = 'http://tu-ilmenau.de/sse/docgen'/] [** source name of annotation, which will be evaluated in MDE4CPP project to generate documentation/]
 [query public keyBody(any : OclAny) : String = 'body'/]	[**	indicates a source code specification for an operation/]
 [query public keyConstructorBody(any : OclAny) : String = 'constructorBody'/] [** indicates a source code specification for the constructor/]
@@ -77,7 +77,7 @@
 [** 
  * keywords for source name and keys of prepareApplication annoation
 */]
-[query public sourceNamePrepareApplication(any : OclAny) : String = 'http://tu-ilmenau.de/see/prepareApplication' /]	[** special source for generating class with main function /]
+[query public sourceNamePrepareApplication(any : OclAny) : String = 'http://tu-ilmenau.de/sse/prepareApplication' /]	[** special source for generating class with main function /]
 
 [** keywords used in property files */]
 
