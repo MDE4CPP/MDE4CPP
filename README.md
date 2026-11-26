@@ -50,6 +50,8 @@ MDE4CPP uses Gradle for builds. To generate and compile the entire project, run:
 gradlew buildAll
 ```
 
+Linux/macOS note: in every new terminal session, run `source setenv.sh` once before calling `gradlew ...` so `application/tools` is available on `PATH`.
+
 Some other basic commands:  
 - `gradlew tasks` … list available tasks  
 - `gradlew projects` … show package overview  

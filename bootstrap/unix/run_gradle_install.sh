@@ -14,7 +14,6 @@ cd "$REPO_ROOT"
 
 GRADLE_WRAPPER="$REPO_ROOT/application/tools/gradlew"
 if [[ -f "$GRADLE_WRAPPER" ]]; then
-    chmod +x "$GRADLE_WRAPPER"
     set +e
     "$GRADLE_WRAPPER" install --no-daemon
     GRADLE_EXIT=$?
