@@ -8,6 +8,8 @@ if /I "%~1"=="--elevated" goto :doInstall
 call "%~dp0common.bat"
 if errorlevel 1 exit /b 1
 
+if not defined FORCE_REINSTALL set "FORCE_REINSTALL=false"
+
 call "%~dp0common.bat" print_header "install_compiler" "Running Compiler installation..."
 
 echo %C_PURPLE%[install_compiler]%C_ORANGE% MDE4CPP_COMPILER_VERSION=!MDE4CPP_COMPILER_VERSION!%C_RESET%
@@ -15,20 +17,20 @@ if "!MDE4CPP_COMPILER_VERSION!"=="" (
     echo %C_PURPLE%[install_compiler]%C_ERROR% ERROR: MDE4CPP_COMPILER_VERSION is not set.%C_RESET%
     exit /b 1
 )
-echo %C_PURPLE%[install_compiler]%C_ORANGE% MDE4CPP_COMPILER_DOWNLOAD_URL=!MDE4CPP_COMPILER_DOWNLOAD_URL!%C_RESET%
-if "!MDE4CPP_COMPILER_DOWNLOAD_URL!"=="" (
-    echo %C_PURPLE%[install_compiler]%C_ERROR% ERROR: MDE4CPP_COMPILER_DOWNLOAD_URL is not set.%C_RESET%
-    echo %C_PURPLE%[install_compiler]%C_ERROR% Configure it in MDE4CPP_custom.properties.%C_RESET%
+
+set "DOWNLOAD_URL="
+if "!MDE4CPP_COMPILER_VERSION!"=="13.2" set "DOWNLOAD_URL=https://github.com/niXman/mingw-builds-binaries/releases/download/13.2.0-rt_v11-rev1/x86_64-13.2.0-release-posix-seh-msvcrt-rt_v11-rev1.7z"
+
+if not defined DOWNLOAD_URL (
+    echo %C_PURPLE%[install_compiler]%C_ERROR% ERROR: No fixed compiler download URL configured for version !MDE4CPP_COMPILER_VERSION!.%C_RESET%
     exit /b 1
 )
+
+echo %C_PURPLE%[install_compiler]%C_ORANGE% MDE4CPP_COMPILER_DOWNLOAD_URL=!DOWNLOAD_URL!%C_RESET%
 
 REM Resolve the install directory.
 if not defined COMPILER_HOME set "COMPILER_HOME=C:\tools\MinGW"
 set "INSTALL_DIR=%COMPILER_HOME%"
-if not defined INSTALL_DIR (
-    set /P INSTALL_DIR=[install_compiler] Enter MinGW installation directory:
-)
-
 if not defined INSTALL_DIR (
     set /P INSTALL_DIR=[install_compiler] Enter MinGW installation directory:
 )
@@ -41,14 +43,21 @@ if not defined INSTALL_DIR (
 REM Skip installation when MinGW already exists in target directory.
 if exist "%INSTALL_DIR%\bin\gcc.exe" (
     for /f "tokens=1" %%V in ('"%INSTALL_DIR%\bin\gcc.exe" -dumpfullversion 2^>nul') do set "INSTALLED_GCC=%%V"
-    echo %C_PURPLE%[install_compiler]%C_SUCCESS% MinGW is already installed at %INSTALL_DIR%.%C_RESET%
+    set "VERSION_MATCH=false"
     if defined INSTALLED_GCC (
-        echo %C_PURPLE%[install_compiler]%C_SUCCESS% Detected GCC version=%INSTALLED_GCC%. Skipping.%C_RESET%
-    ) else (
-        echo %C_PURPLE%[install_compiler]%C_SUCCESS% Detected existing gcc.exe. Skipping.%C_RESET%
+        echo(!INSTALLED_GCC!| findstr /B /C:"!MDE4CPP_COMPILER_VERSION!" >nul && set "VERSION_MATCH=true"
+    )
+    if /I "!VERSION_MATCH!"=="true" (
+        echo %C_PURPLE%[install_compiler]%C_SUCCESS% MinGW is already installed at %INSTALL_DIR%.%C_RESET%
+        echo %C_PURPLE%[install_compiler]%C_SUCCESS% Detected GCC version=!INSTALLED_GCC!. Skipping.%C_RESET%
+        exit /b 0
     )
 
-    exit /b 0
+    if not defined INSTALLED_GCC set "INSTALLED_GCC=unknown"
+    set "REINSTALL_ACTION=skip"
+    call "%~dp0common.bat" decide_reinstall_action "install_compiler" "!INSTALLED_GCC!" "!MDE4CPP_COMPILER_VERSION!" REINSTALL_ACTION
+    if /I "!REINSTALL_ACTION!"=="fail" exit /b 1
+    if /I "!REINSTALL_ACTION!"=="skip" exit /b 0
 )
 
 REM Ensure the script runs with administrator rights if installation is required.
@@ -81,8 +90,6 @@ if errorlevel 1 (
     echo %C_PURPLE%[install_compiler]%C_ERROR% ERROR: Failed to create temp dir %TMP_DIR%.%C_RESET%
     exit /b 1
 )
-
-set "DOWNLOAD_URL=%MDE4CPP_COMPILER_DOWNLOAD_URL%"
 
 echo %C_PURPLE%[install_compiler]%C_INFO% Install location=%INSTALL_DIR%%C_RESET%
 echo %C_PURPLE%[install_compiler]%C_INFO% Downloading %DOWNLOAD_URL%%C_RESET%

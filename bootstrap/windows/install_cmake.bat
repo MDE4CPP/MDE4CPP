@@ -8,6 +8,8 @@ if /I "%~1"=="--elevated" goto :doInstall
 call "%~dp0common.bat"
 if errorlevel 1 exit /b 1
 
+if not defined FORCE_REINSTALL set "FORCE_REINSTALL=false"
+
 call "%~dp0common.bat" print_header "installCMake" "Running CMake installation..."
 
 REM Use CMAKE_BUILD as CMAKE_BUILD_VERSION for compatibility
@@ -36,7 +38,10 @@ if not "%INSTALLED_VERSION%"=="" (
         echo %C_PURPLE%[install_cmake]%C_SUCCESS% CMake %CMAKE_FULL_VERSION% is already installed. Skipping.%C_RESET%
         exit /b 0
     ) else (
-        echo %C_PURPLE%[install_cmake]%C_SUCCESS% Found installed CMake %INSTALLED_VERSION%. Installing %CMAKE_FULL_VERSION%.%C_RESET%
+        set "REINSTALL_ACTION=skip"
+        call "%~dp0common.bat" decide_reinstall_action "install_cmake" "%INSTALLED_VERSION%" "%CMAKE_FULL_VERSION%" REINSTALL_ACTION
+        if /I "!REINSTALL_ACTION!"=="fail" exit /b 1
+        if /I "!REINSTALL_ACTION!"=="skip" exit /b 0
     )
 ) else (
     echo %C_PURPLE%[install_cmake]%C_INFO% CMake is not installed. Installing %CMAKE_FULL_VERSION%.%C_RESET%

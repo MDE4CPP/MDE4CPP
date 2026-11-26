@@ -6,6 +6,7 @@ if "%~1"=="load_properties" goto :load_properties
 if "%~1"=="setup_colors" goto :setup_colors
 if "%~1"=="print_header" goto :print_header
 if "%~1"=="download_file" goto :download_file
+if "%~1"=="decide_reinstall_action" goto :decide_reinstall_action
 if "%~1"=="" goto :auto_load
 exit /b 0
 
@@ -83,4 +84,45 @@ if not errorlevel 1 (
 echo %C_ERROR%ERROR: Download failed for %URL%%C_RESET%
 echo %C_ERROR%ERROR: Required downloader not available ^(certutil/bitsadmin^).%C_RESET%
 exit /b 1
+exit /b 0
+
+:decide_reinstall_action
+setlocal EnableExtensions EnableDelayedExpansion
+set "TOOL_TAG=%~2"
+set "INSTALLED_VERSION=%~3"
+set "REQUIRED_VERSION=%~4"
+set "ACTION=skip"
+
+if /I "!FORCE_REINSTALL!"=="true" (
+    echo %C_PURPLE%[!TOOL_TAG!]%C_INFO% FORCE_REINSTALL=true ^- reinstalling required version !REQUIRED_VERSION!.%C_RESET%
+    set "ACTION=install"
+    goto decide_done
+)
+
+if /I "!CI!"=="true" (
+    echo %C_PURPLE%[!TOOL_TAG!]%C_ERROR% ERROR: Version mismatch ^(found !INSTALLED_VERSION!, required !REQUIRED_VERSION!^).%C_RESET%
+    echo %C_PURPLE%[!TOOL_TAG!]%C_ERROR% ERROR: Re-run bootstrap with parameter force_reinstall.%C_RESET%
+    set "ACTION=fail"
+    goto decide_done
+)
+if /I "!GITHUB_ACTIONS!"=="true" (
+    echo %C_PURPLE%[!TOOL_TAG!]%C_ERROR% ERROR: Version mismatch ^(found !INSTALLED_VERSION!, required !REQUIRED_VERSION!^).%C_RESET%
+    echo %C_PURPLE%[!TOOL_TAG!]%C_ERROR% ERROR: Re-run bootstrap with parameter force_reinstall.%C_RESET%
+    set "ACTION=fail"
+    goto decide_done
+)
+
+set "USER_INPUT="
+set /P USER_INPUT=[!TOOL_TAG!] Found version !INSTALLED_VERSION!, required !REQUIRED_VERSION!. Reinstall required version? [y/N]: 
+if /I "!USER_INPUT!"=="y" (
+    set "ACTION=install"
+) else if /I "!USER_INPUT!"=="yes" (
+    set "ACTION=install"
+) else (
+    echo %C_PURPLE%[!TOOL_TAG!]%C_INFO% Keeping existing version !INSTALLED_VERSION!. Skipping installation.%C_RESET%
+    set "ACTION=skip"
+)
+
+:decide_done
+endlocal & set "%~5=%ACTION%"
 exit /b 0

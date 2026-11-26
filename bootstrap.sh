@@ -8,6 +8,26 @@ PROJECT_DIR="$DIR"
 
 source "$DIR/bootstrap/unix/common.sh"
 
+FORCE_REINSTALL="false"
+for arg in "$@"; do
+    case "$arg" in
+        force_reinstall)
+            FORCE_REINSTALL="true"
+            ;;
+        -h|--help)
+            echo "Usage: ./bootstrap.sh [force_reinstall]"
+            echo "  force_reinstall   Reinstall required tool versions on mismatch (also in CI)."
+            exit 0
+            ;;
+        *)
+            echo "Unknown option: $arg"
+            echo "Use ./bootstrap.sh --help"
+            exit 1
+            ;;
+    esac
+done
+export FORCE_REINSTALL
+
 OS="$(uname -s)"
 OS_DIR=""
 case "$OS" in
@@ -37,6 +57,7 @@ case "$OS" in
 esac
 
 print_header "bootstrap" "Installing system tools for $OS_DIR..."
+echo "${C_PURPLE}[bootstrap]${C_INFO} FORCE_REINSTALL=${FORCE_REINSTALL}${C_RESET}"
 
 if [ "$OS_DIR" = "MacOS" ]; then
     echo "${C_PURPLE}[bootstrap]${C_INFO} Checking Homebrew...${C_RESET}"
@@ -49,55 +70,27 @@ if [ "$OS_DIR" = "MacOS" ]; then
     fi
 fi
 
-if [ "${BOOTSTRAP_SKIP_JAVA_INSTALL:-false}" != "true" ]; then
-    bash "$DIR/bootstrap/unix/install_java.sh"
-    if [ $? -ne 0 ]; then echo "${C_PURPLE}[bootstrap]${C_ERROR} ERROR: install_java.sh failed${C_RESET}"; exit 1; fi
-else
-    echo "${C_PURPLE}[bootstrap]${C_INFO} Skipping Java installation as per BOOTSTRAP_SKIP_JAVA_INSTALL${C_RESET}"
-fi
+bash "$DIR/bootstrap/unix/install_java.sh"
+if [ $? -ne 0 ]; then echo "${C_PURPLE}[bootstrap]${C_ERROR} ERROR: install_java.sh failed${C_RESET}"; exit 1; fi
 
-if [ "${BOOTSTRAP_SKIP_COMPILER_INSTALL:-false}" != "true" ]; then
-    bash "$DIR/bootstrap/unix/install_compiler.sh"
-    if [ $? -ne 0 ]; then echo "${C_PURPLE}[bootstrap]${C_ERROR} ERROR: install_compiler.sh failed${C_RESET}"; exit 1; fi
-else
-    echo "${C_PURPLE}[bootstrap]${C_INFO} Skipping Compiler installation as per BOOTSTRAP_SKIP_COMPILER_INSTALL${C_RESET}"
-fi
+bash "$DIR/bootstrap/unix/install_compiler.sh"
+if [ $? -ne 0 ]; then echo "${C_PURPLE}[bootstrap]${C_ERROR} ERROR: install_compiler.sh failed${C_RESET}"; exit 1; fi
 
-if [ "${BOOTSTRAP_SKIP_CMAKE_INSTALL:-false}" != "true" ]; then
-    bash "$DIR/bootstrap/unix/install_cmake.sh"
-    if [ $? -ne 0 ]; then echo "${C_PURPLE}[bootstrap]${C_ERROR} ERROR: install_cmake.sh failed${C_RESET}"; exit 1; fi
-else
-    echo "${C_PURPLE}[bootstrap]${C_INFO} Skipping CMake installation as per BOOTSTRAP_SKIP_CMAKE_INSTALL${C_RESET}"
-fi
+bash "$DIR/bootstrap/unix/install_cmake.sh"
+if [ $? -ne 0 ]; then echo "${C_PURPLE}[bootstrap]${C_ERROR} ERROR: install_cmake.sh failed${C_RESET}"; exit 1; fi
 
 export MDE4CPP_HOME="$PROJECT_DIR"
-if [ "${BOOTSTRAP_SKIP_ECLIPSE_INSTALL:-false}" != "true" ]; then
-    bash "$DIR/bootstrap/unix/install_eclipse.sh"
-    if [ $? -ne 0 ]; then echo "${C_PURPLE}[bootstrap]${C_ERROR} ERROR: install_eclipse.sh failed${C_RESET}"; exit 1; fi
-else
-    echo "${C_PURPLE}[bootstrap]${C_INFO} Skipping Eclipse installation as per BOOTSTRAP_SKIP_ECLIPSE_INSTALL${C_RESET}"
-fi
+bash "$DIR/bootstrap/unix/install_eclipse.sh"
+if [ $? -ne 0 ]; then echo "${C_PURPLE}[bootstrap]${C_ERROR} ERROR: install_eclipse.sh failed${C_RESET}"; exit 1; fi
 
-if [ "${BOOTSTRAP_SKIP_ECLIPSE_PLUGINS_INSTALL:-false}" != "true" ]; then
-    bash "$DIR/bootstrap/unix/install_eclipse_plugins.sh"
-    if [ $? -ne 0 ]; then echo "${C_PURPLE}[bootstrap]${C_ERROR} ERROR: install_eclipse_plugins.sh failed${C_RESET}"; exit 1; fi
-else
-    echo "${C_PURPLE}[bootstrap]${C_INFO} Skipping Eclipse plugins installation as per BOOTSTRAP_SKIP_ECLIPSE_PLUGINS_INSTALL${C_RESET}"
-fi
+bash "$DIR/bootstrap/unix/install_eclipse_plugins.sh"
+if [ $? -ne 0 ]; then echo "${C_PURPLE}[bootstrap]${C_ERROR} ERROR: install_eclipse_plugins.sh failed${C_RESET}"; exit 1; fi
 
-if [ "${BOOTSTRAP_SKIP_GENERATE_SETENV:-false}" != "true" ]; then
-    bash "$DIR/bootstrap/unix/generate_setenv.sh"
-    if [ $? -ne 0 ]; then echo "${C_PURPLE}[bootstrap]${C_ERROR} ERROR: generate_setenv.sh failed${C_RESET}"; exit 1; fi
-else
-    echo "${C_PURPLE}[bootstrap]${C_INFO} Skipping generate_setenv.sh as per BOOTSTRAP_SKIP_GENERATE_SETENV${C_RESET}"
-fi
+bash "$DIR/bootstrap/unix/generate_setenv.sh"
+if [ $? -ne 0 ]; then echo "${C_PURPLE}[bootstrap]${C_ERROR} ERROR: generate_setenv.sh failed${C_RESET}"; exit 1; fi
 
-if [ "${BOOTSTRAP_SKIP_GRADLE_INSTALL:-false}" != "true" ]; then
-    bash "$DIR/bootstrap/unix/run_gradle_install.sh"
-    if [ $? -ne 0 ]; then echo "${C_PURPLE}[bootstrap]${C_ERROR} ERROR: run_gradle_install.sh failed${C_RESET}"; exit 1; fi
-else
-    echo "${C_PURPLE}[bootstrap]${C_INFO} Skipping Gradle installation as per BOOTSTRAP_SKIP_GRADLE_INSTALL${C_RESET}"
-fi
+bash "$DIR/bootstrap/unix/run_gradle_install.sh"
+if [ $? -ne 0 ]; then echo "${C_PURPLE}[bootstrap]${C_ERROR} ERROR: run_gradle_install.sh failed${C_RESET}"; exit 1; fi
 
 echo "${C_WARN}===========================================================${C_RESET}"
 echo "${C_SUCCESS}Bootstrap completed successfully!${C_RESET}"

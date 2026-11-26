@@ -85,6 +85,39 @@ load_mde4cpp_properties_files() {
     fi
 }
 
+# Decide how to handle a version mismatch.
+# Returns one of: install, skip, fail
+decide_reinstall_action() {
+    local tool_tag="$1"
+    local installed_version="$2"
+    local required_version="$3"
+    local force_reinstall="${FORCE_REINSTALL:-false}"
+
+    if [[ "$force_reinstall" == "true" ]]; then
+        echo "${C_PURPLE}[${tool_tag}]${C_INFO} FORCE_REINSTALL=true -> reinstalling required version ${required_version}.${C_RESET}" >&2
+        echo "install"
+        return 0
+    fi
+
+    if [[ ! -t 0 || "${CI:-}" == "true" || "${GITHUB_ACTIONS:-}" == "true" ]]; then
+        echo "${C_PURPLE}[${tool_tag}]${C_ERROR} ERROR: Version mismatch (found ${installed_version}, required ${required_version}).${C_RESET}" >&2
+        echo "${C_PURPLE}[${tool_tag}]${C_ERROR} ERROR: Re-run bootstrap with parameter force_reinstall.${C_RESET}" >&2
+        echo "fail"
+        return 0
+    fi
+
+    read -r -p "[${tool_tag}] Found version ${installed_version}, required ${required_version}. Reinstall required version? [y/N]: " reply
+    case "$reply" in
+        y|Y|yes|YES)
+            echo "install"
+            ;;
+        *)
+            echo "${C_PURPLE}[${tool_tag}]${C_INFO} Keeping existing version ${installed_version}. Skipping installation.${C_RESET}" >&2
+            echo "skip"
+            ;;
+    esac
+}
+
 # Auto-load properties if not already set
 if [[ -z "${MDE4CPP_JAVA_VERSION:-}" ]]; then
     load_mde4cpp_properties_files "$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"

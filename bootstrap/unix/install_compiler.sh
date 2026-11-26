@@ -12,6 +12,8 @@ if [[ -z "${MDE4CPP_COMPILER_VERSION:-}" ]]; then
     exit 1
 fi
 
+FORCE_REINSTALL="${FORCE_REINSTALL:-false}"
+
 if [ "$(uname -s)" = "Darwin" ]; then
     GCC_MAJOR="${MDE4CPP_COMPILER_VERSION%%.*}"
     if command -v "g++-$GCC_MAJOR" >/dev/null 2>&1; then
@@ -31,7 +33,13 @@ else
         echo "${C_PURPLE}[install_compiler]${C_SUCCESS} GCC ${INSTALLED_GCC} is already installed. Skipping.${C_RESET}"
         exit 0
       fi
-      echo "${C_PURPLE}[install_compiler]${C_SUCCESS} Found GCC ${INSTALLED_GCC}. Installing GCC ${MDE4CPP_COMPILER_VERSION}.${C_RESET}"
+      action="$(decide_reinstall_action "install_compiler" "${INSTALLED_GCC}" "${MDE4CPP_COMPILER_VERSION}")"
+      case "$action" in
+        install) ;;
+        skip) exit 0 ;;
+        fail) exit 1 ;;
+      esac
+      echo "${C_PURPLE}[install_compiler]${C_INFO} Installing GCC ${MDE4CPP_COMPILER_VERSION}.${C_RESET}"
     else
       echo "${C_PURPLE}[install_compiler]${C_INFO} GCC is not installed. Installing GCC ${MDE4CPP_COMPILER_VERSION}.${C_RESET}"
     fi

@@ -4,6 +4,8 @@ setlocal EnableExtensions EnableDelayedExpansion
 call "%~dp0common.bat"
 if errorlevel 1 exit /b 1
 
+if not defined FORCE_REINSTALL set "FORCE_REINSTALL=false"
+
 call "%~dp0common.bat" print_header "installJava" "Running Java installation..."
 
 echo %C_PURPLE%[install_java]%C_ORANGE% MDE4CPP_JAVA_VERSION=!MDE4CPP_JAVA_VERSION!%C_RESET%
@@ -62,7 +64,10 @@ if defined INSTALLED_MAJOR (
         echo %C_PURPLE%[install_java]%C_SUCCESS% Java !MDE4CPP_JAVA_VERSION! is already installed. Skipping.%C_RESET%
         endlocal & set "JAVA_HOME=%EXPORT_JAVA_HOME%" & exit /b 0
     )
-    echo %C_PURPLE%[install_java]%C_SUCCESS% Found Java !INSTALLED_MAJOR! but need !MDE4CPP_JAVA_VERSION!.%C_RESET%
+    set "REINSTALL_ACTION=skip"
+    call "%~dp0common.bat" decide_reinstall_action "install_java" "!INSTALLED_MAJOR!" "!MDE4CPP_JAVA_VERSION!" REINSTALL_ACTION
+    if /I "!REINSTALL_ACTION!"=="fail" exit /b 1
+    if /I "!REINSTALL_ACTION!"=="skip" endlocal & set "JAVA_HOME=%EXPORT_JAVA_HOME%" & exit /b 0
 ) else (
     echo %C_PURPLE%[install_java]%C_INFO% Java !MDE4CPP_JAVA_VERSION! not detected. Installing.%C_RESET%
 )

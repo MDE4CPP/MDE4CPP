@@ -22,13 +22,13 @@ cd MDE4CPP
 Tool versions and build configurations are managed centrally in `MDE4CPP_default.properties`.
 **Do not modify this file directly to avoid git conflicts.** Instead, create an **`MDE4CPP_custom.properties`** file in the root directory. Any variable defined here overrides the defaults.
 
-Example `MDE4CPP_custom.properties` to use a custom Eclipse path and skip the Gradle setup:
+By default, Eclipse is installed one level above the repository root (`../eclipse`).
+Use `MDE4CPP_ECLIPSE_LOCATION` only if you want to override that location.
+
+Example `MDE4CPP_custom.properties` with an explicit custom Eclipse path:
 ```ini
 MDE4CPP_ECLIPSE_LOCATION=C:/tools/eclipse
-BOOTSTRAP_SKIP_GRADLE_INSTALL=true
 ```
-
-You can skip any part of the bootstrap process (Java, CMake, Eclipse, MinGW, etc.) by setting the corresponding `BOOTSTRAP_SKIP_*=true` flag. Check `MDE4CPP_default.properties` for a full list of available settings.
 
 ### 4. Run the Bootstrap Script
 MDE4CPP provides an automated bootstrap script that downloads and configures the required toolchain (Java, CMake, Eclipse with plugins, and MinGW on Windows), sets up your environment variables, and installs third-party dependencies according to your properties.
@@ -38,10 +38,18 @@ MDE4CPP provides an automated bootstrap script that downloads and configures the
   ```cmd
   bootstrap.bat
   ```
+  Force reinstall on version mismatch (useful in CI):
+  ```cmd
+  bootstrap.bat force_reinstall
+  ```
 - **Linux / macOS**:
   Run the script in your terminal:
   ```bash
   ./bootstrap.sh
+  ```
+  Force reinstall on version mismatch (useful in CI):
+  ```bash
+  ./bootstrap.sh force_reinstall
   ```
 
 ### 5. Build with Gradle
@@ -50,7 +58,7 @@ MDE4CPP uses Gradle for builds. To generate and compile the entire project, run:
 gradlew buildAll
 ```
 
-Linux/macOS note: in every new terminal session, run `source setenv.sh` once before calling `gradlew ...` so `application/tools` is available on `PATH`.
+Linux/macOS note: in every new terminal session, run `source setenv.sh` once before calling `gradlew ...`.
 
 Some other basic commands:  
 - `gradlew tasks` … list available tasks  
