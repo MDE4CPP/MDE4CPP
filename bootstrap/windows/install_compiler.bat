@@ -19,7 +19,7 @@ if "!MDE4CPP_COMPILER_VERSION!"=="" (
 )
 
 set "DOWNLOAD_URL="
-if "!MDE4CPP_COMPILER_VERSION!"=="13.2" set "DOWNLOAD_URL=https://github.com/niXman/mingw-builds-binaries/releases/download/13.2.0-rt_v11-rev1/x86_64-13.2.0-release-posix-seh-msvcrt-rt_v11-rev1.7z"
+if "!MDE4CPP_COMPILER_VERSION!"=="13.3" set "DOWNLOAD_URL=https://github.com/brechtsanders/winlibs_mingw/releases/download/13.3.0posix-11.0.1-msvcrt-r1/winlibs-x86_64-posix-seh-gcc-13.3.0-mingw-w64msvcrt-11.0.1-r1.zip"
 
 if not defined DOWNLOAD_URL (
     echo %C_PURPLE%[install_compiler]%C_ERROR% ERROR: No fixed compiler download URL configured for version !MDE4CPP_COMPILER_VERSION!.%C_RESET%
