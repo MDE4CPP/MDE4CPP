@@ -1,35 +1,32 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-source "${SCRIPT_DIR}/common.sh"
+MDE4CPP_HOME="${MDE4CPP_HOME:-$PWD}"
+source "${MDE4CPP_HOME}/bootstrap/unix/common.sh"
 
 print_header "install_eclipse" "Running Eclipse installation..."
 
 echo "${C_PURPLE}[install_eclipse]${C_ORANGE} MDE4CPP_ECLIPSE_VERSION=${MDE4CPP_ECLIPSE_VERSION:-}${C_RESET}"
 ECLIPSE_MILESTONE="R"
 echo "${C_PURPLE}[install_eclipse]${C_ORANGE} MDE4CPP_ECLIPSE_MILESTONE=${ECLIPSE_MILESTONE}${C_RESET}"
-
-if [[ -z "${MDE4CPP_HOME:-}" ]]; then
-  echo "${C_PURPLE}[install_eclipse]${C_ERROR} ERROR: MDE4CPP_HOME is not set.${C_RESET}"
-  exit 1
-fi
 if [[ -z "${MDE4CPP_ECLIPSE_VERSION:-}" ]]; then
   echo "${C_PURPLE}[install_eclipse]${C_ERROR} ERROR: MDE4CPP_ECLIPSE_VERSION is not set.${C_RESET}"
   exit 1
 fi
-MDE4CPP_PARENT="$(cd "${MDE4CPP_HOME}/.." && pwd)"
 if [[ -n "${MDE4CPP_ECLIPSE_LOCATION:-}" ]]; then
   TARGET_DIR="${MDE4CPP_ECLIPSE_LOCATION}"
 else
-  TARGET_DIR="${MDE4CPP_ECLIPSE_TARGET_DIR:-${MDE4CPP_PARENT}/eclipse}"
+  TARGET_DIR="${MDE4CPP_ECLIPSE_TARGET_DIR:-${MDE4CPP_HOME}/../eclipse}"
 fi
-TMP_DIR="$(mktemp -d)"
+TMP_DIR="${MDE4CPP_HOME}/../install_tmp/eclipse"
 
 cleanup() {
   rm -rf "${TMP_DIR}"
 }
 trap cleanup EXIT
+
+rm -rf "${TMP_DIR}"
+mkdir -p "${TMP_DIR}"
 
 echo "MDE4CPP_HOME=${MDE4CPP_HOME}"
 echo "Install location=${TARGET_DIR}"

@@ -11,8 +11,7 @@ echo %C_PURPLE%[install_eclipse_plugins]%C_ORANGE% MDE4CPP_ECLIPSE_PAPYRUS_VERSI
 echo %C_PURPLE%[install_eclipse_plugins]%C_ORANGE% MDE4CPP_ECLIPSE_PAPYRUS_UPDATE_VERSION=!MDE4CPP_ECLIPSE_PAPYRUS_UPDATE_VERSION!%C_RESET%
 echo %C_PURPLE%[install_eclipse_plugins]%C_ORANGE% MDE4CPP_ECLIPSE_SIRIUS_VERSION=!MDE4CPP_ECLIPSE_SIRIUS_VERSION!-!MDE4CPP_ECLIPSE_SIRIUS_ECLIPSE_VERSION!%C_RESET%
 
-set "SCRIPT_DIR=%~dp0"
-for %%I in ("%SCRIPT_DIR%..\..") do set "MDE4CPP_HOME=%%~fI"
+if not defined MDE4CPP_HOME set "MDE4CPP_HOME=%CD%"
 
 if "!MDE4CPP_HOME!"=="" (
     echo %C_PURPLE%[install_eclipse_plugins]%C_ERROR% ERROR: Could not determine MDE4CPP_HOME.%C_RESET%
@@ -43,11 +42,10 @@ if "!MDE4CPP_ECLIPSE_SIRIUS_ECLIPSE_VERSION!"=="" (
     exit /b 1
 )
 
-for %%I in ("!MDE4CPP_HOME!\..") do set "MDE4CPP_PARENT=%%~fI"
 if not "!MDE4CPP_ECLIPSE_LOCATION!"=="" (
     set "TARGET_DIR=!MDE4CPP_ECLIPSE_LOCATION!"
 ) else (
-    set "TARGET_DIR=!MDE4CPP_PARENT!\eclipse"
+    set "TARGET_DIR=!MDE4CPP_HOME!\..\eclipse"
 )
 
 if not exist "!TARGET_DIR!\eclipsec.exe" (
@@ -56,7 +54,7 @@ if not exist "!TARGET_DIR!\eclipsec.exe" (
     exit /b 1
 )
 
-set "TMP_DIR=%TEMP%\mde4cpp-eclipse-plugins"
+set "TMP_DIR=!MDE4CPP_HOME!\..\install_tmp\eclipse_plugins"
 if exist "!TMP_DIR!" rmdir /s /q "!TMP_DIR!"
 mkdir "!TMP_DIR!" >nul 2>&1
 
@@ -71,7 +69,7 @@ echo %C_PURPLE%[install_eclipse_plugins]%C_INFO% Checking existing Eclipse insta
 "%TARGET_DIR%\eclipsec.exe" -nosplash -application org.eclipse.equinox.p2.director -listInstalledRoots > "%TMP_DIR%\installed.txt" 2>&1
 
 echo %C_PURPLE%[install_eclipse_plugins]%C_SUCCESS% Found existing Eclipse plugins:%C_RESET%
-for /f "usebackq eol=# tokens=*" %%P in ("%SCRIPT_DIR%..\eclipse_plugins.txt") do (
+for /f "usebackq eol=# tokens=*" %%P in ("!MDE4CPP_HOME!\bootstrap\eclipse_plugins.txt") do (
     set "FOUND_VER="
     for /f "tokens=1,2 delims=/" %%A in ('findstr /b /c:"%%P/" "%TMP_DIR%\installed.txt"') do (
         set "FOUND_VER=%%B"
@@ -92,7 +90,7 @@ if "!NEEDS_INSTALL!"=="0" (
 echo %C_PURPLE%[install_eclipse_plugins]%C_INFO% Installing Eclipse plugins ^(Acceleo, Sirius, CDT, Papyrus^)...%C_RESET%
 
 set "PLUGINS="
-for /f "usebackq eol=# tokens=*" %%P in ("%SCRIPT_DIR%..\eclipse_plugins.txt") do (
+for /f "usebackq eol=# tokens=*" %%P in ("!MDE4CPP_HOME!\bootstrap\eclipse_plugins.txt") do (
     set "PLUGINS=!PLUGINS! -installIU %%P"
 )
 

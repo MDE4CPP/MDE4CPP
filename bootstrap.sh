@@ -4,7 +4,13 @@
 set -e
 
 DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
-PROJECT_DIR="$DIR"
+MDE4CPP_HOME="$PWD"
+export MDE4CPP_HOME
+
+if [ -f "$MDE4CPP_HOME/setenv.sh" ]; then
+    # shellcheck disable=SC1090
+    source "$MDE4CPP_HOME/setenv.sh"
+fi
 
 source "$DIR/bootstrap/unix/common.sh"
 
@@ -79,7 +85,6 @@ if [ $? -ne 0 ]; then echo "${C_PURPLE}[bootstrap]${C_ERROR} ERROR: install_comp
 bash "$DIR/bootstrap/unix/install_cmake.sh"
 if [ $? -ne 0 ]; then echo "${C_PURPLE}[bootstrap]${C_ERROR} ERROR: install_cmake.sh failed${C_RESET}"; exit 1; fi
 
-export MDE4CPP_HOME="$PROJECT_DIR"
 bash "$DIR/bootstrap/unix/install_eclipse.sh"
 if [ $? -ne 0 ]; then echo "${C_PURPLE}[bootstrap]${C_ERROR} ERROR: install_eclipse.sh failed${C_RESET}"; exit 1; fi
 

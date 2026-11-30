@@ -30,11 +30,15 @@ exit /b 0
 
 :args_done
 
-for %%I in ("%PROJECT_DIR%\..") do set "PARENT_DIR=%%~fI"
-set "ECLIPSE_DIR=%PARENT_DIR%\eclipse"
 set "SETENV_FILE=%PROJECT_DIR%\setenv.bat"
 
 call "%PROJECT_DIR%\bootstrap\windows\common.bat"
+
+if exist "%SETENV_FILE%" (
+    pushd "%PROJECT_DIR%" >nul
+    call "%SETENV_FILE%" >nul 2>&1
+    popd >nul
+)
 
 call "%PROJECT_DIR%\bootstrap\windows\common.bat" print_header "bootstrap" "MDE4CPP Bootstrap Script for Windows"
 

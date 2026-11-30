@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-source "${SCRIPT_DIR}/common.sh"
+MDE4CPP_HOME="${MDE4CPP_HOME:-$PWD}"
+source "${MDE4CPP_HOME}/bootstrap/unix/common.sh"
 
 print_header "installCompiler" "Running Compiler installation..."
 
@@ -11,8 +11,6 @@ if [[ -z "${MDE4CPP_COMPILER_VERSION:-}" ]]; then
     echo "${C_PURPLE}[install_compiler]${C_ERROR} ERROR: MDE4CPP_COMPILER_VERSION is not set.${C_RESET}"
     exit 1
 fi
-
-FORCE_REINSTALL="${FORCE_REINSTALL:-false}"
 
 if [ "$(uname -s)" = "Darwin" ]; then
     GCC_MAJOR="${MDE4CPP_COMPILER_VERSION%%.*}"

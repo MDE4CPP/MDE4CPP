@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-source "${SCRIPT_DIR}/common.sh"
+MDE4CPP_HOME="${MDE4CPP_HOME:-$PWD}"
+source "${MDE4CPP_HOME}/bootstrap/unix/common.sh"
 
 print_header "install_eclipse_plugins" "Running Eclipse plugins installation..."
 
@@ -12,10 +12,6 @@ echo "${C_PURPLE}[install_eclipse_plugins]${C_ORANGE} MDE4CPP_ECLIPSE_PAPYRUS_UP
 echo "${C_PURPLE}[install_eclipse_plugins]${C_ORANGE} MDE4CPP_ECLIPSE_SIRIUS_VERSION=${MDE4CPP_ECLIPSE_SIRIUS_VERSION:-}${C_RESET}"
 echo "${C_PURPLE}[install_eclipse_plugins]${C_ORANGE} MDE4CPP_ECLIPSE_SIRIUS_ECLIPSE_VERSION=${MDE4CPP_ECLIPSE_SIRIUS_ECLIPSE_VERSION:-}${C_RESET}"
 
-if [[ -z "${MDE4CPP_HOME:-}" ]]; then
-  echo "${C_PURPLE}[install_eclipse_plugins]${C_ERROR} ERROR: MDE4CPP_HOME is not set.${C_RESET}"
-  exit 1
-fi
 if [[ -z "${MDE4CPP_ECLIPSE_VERSION:-}" ]]; then
   echo "${C_PURPLE}[install_eclipse_plugins]${C_ERROR} ERROR: MDE4CPP_ECLIPSE_VERSION is not set.${C_RESET}"
   exit 1
@@ -29,11 +25,10 @@ if [[ -z "${MDE4CPP_ECLIPSE_PAPYRUS_UPDATE_VERSION:-}" ]]; then
   exit 1
 fi
 
-MDE4CPP_PARENT="$(cd "${MDE4CPP_HOME}/.." && pwd)"
 if [[ -n "${MDE4CPP_ECLIPSE_LOCATION:-}" ]]; then
   TARGET_DIR="${MDE4CPP_ECLIPSE_LOCATION}"
 else
-  TARGET_DIR="${MDE4CPP_ECLIPSE_TARGET_DIR:-${MDE4CPP_PARENT}/eclipse}"
+  TARGET_DIR="${MDE4CPP_ECLIPSE_TARGET_DIR:-${MDE4CPP_HOME}/../eclipse}"
 fi
 
 if [ "$(uname -s)" = "Darwin" ]; then
@@ -51,11 +46,14 @@ if [[ ! -x "${ECLIPSE_BIN}" ]]; then
   exit 1
 fi
 
-TMP_DIR="$(mktemp -d)"
+TMP_DIR="${MDE4CPP_HOME}/../install_tmp/eclipse_plugins"
 cleanup() {
   rm -rf "${TMP_DIR}"
 }
 trap cleanup EXIT
+
+rm -rf "${TMP_DIR}"
+mkdir -p "${TMP_DIR}"
 
 ACCELEO_REPOSITORY_URL="https://download.eclipse.org/acceleo/updates/releases/${MDE4CPP_ECLIPSE_ACCELEO_VERSION//[[:space:]]/}"
 SIRIUS_REPOSITORY_URL="https://download.eclipse.org/sirius/updates/releases/${MDE4CPP_ECLIPSE_SIRIUS_VERSION//[[:space:]]/}/${MDE4CPP_ECLIPSE_SIRIUS_ECLIPSE_VERSION//[[:space:]]/}"
@@ -72,7 +70,7 @@ cdt_version=$(grep '^org\.eclipse\.cdt\.feature\.group/' "${TMP_DIR}/installed.t
 papyrus_version=$(grep '^org\.eclipse\.papyrus\.sdk\.feature\.feature\.group/' "${TMP_DIR}/installed.txt" | awk -F'/' '{print $2}' | head -n1 || true)
 
 echo "${C_PURPLE}[install_eclipse_plugins]${C_SUCCESS} Found existing Eclipse plugins:${C_RESET}"
-for plugin in $(grep -v '^[[:space:]]*#' "${SCRIPT_DIR}/../eclipse_plugins.txt" | grep -v '^[[:space:]]*$'); do
+for plugin in $(grep -v '^[[:space:]]*#' "${MDE4CPP_HOME}/bootstrap/eclipse_plugins.txt" | grep -v '^[[:space:]]*$'); do
     version=$(grep "^${plugin}/" "${TMP_DIR}/installed.txt" | awk -F'/' '{print $2}' | head -n1 || true)
     if [ -n "$version" ]; then
         echo "${C_PURPLE}[install_eclipse_plugins]${C_INFO} ${plugin}: ${version}${C_RESET}"
@@ -89,7 +87,7 @@ else
 fi
 
 IU_ARGS=()
-for plugin in $(grep -v '^[[:space:]]*#' "${SCRIPT_DIR}/../eclipse_plugins.txt" | grep -v '^[[:space:]]*$'); do
+for plugin in $(grep -v '^[[:space:]]*#' "${MDE4CPP_HOME}/bootstrap/eclipse_plugins.txt" | grep -v '^[[:space:]]*$'); do
   IU_ARGS+=("-installIU" "${plugin}")
 done
 

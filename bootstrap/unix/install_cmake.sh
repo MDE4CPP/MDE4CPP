@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-source "${SCRIPT_DIR}/common.sh"
+MDE4CPP_HOME="${MDE4CPP_HOME:-$PWD}"
+source "${MDE4CPP_HOME}/bootstrap/unix/common.sh"
 
 print_header "installCMake" "Running CMake installation..."
 
@@ -17,7 +17,6 @@ fi
 
 CMAKE_FULL_VERSION="${MDE4CPP_CMAKE_VERSION}.${MDE4CPP_CMAKE_BUILD}"
 echo "${C_PURPLE}[install_cmake]${C_ORANGE} MDE4CPP_CMAKE_VERSION=${CMAKE_FULL_VERSION}${C_RESET}"
-FORCE_REINSTALL="${FORCE_REINSTALL:-false}"
 
 if [ "$(uname -s)" = "Darwin" ]; then
     if command -v cmake >/dev/null 2>&1; then
@@ -62,12 +61,15 @@ else
 
     ARCHIVE_NAME="cmake-${CMAKE_FULL_VERSION}-linux-${ARCH}.tar.gz"
     DOWNLOAD_URL="https://github.com/Kitware/CMake/releases/download/v${CMAKE_FULL_VERSION}/${ARCHIVE_NAME}"
-    TMP_DIR="$(mktemp -d)"
+    TMP_DIR="${MDE4CPP_HOME}/../install_tmp/cmake"
 
     cleanup() {
       rm -rf "${TMP_DIR}"
     }
     trap cleanup EXIT
+
+    rm -rf "${TMP_DIR}"
+    mkdir -p "${TMP_DIR}"
 
     echo "${C_PURPLE}[install_cmake]${C_INFO} Downloading ${DOWNLOAD_URL}${C_RESET}"
     download_file "${DOWNLOAD_URL}" "${TMP_DIR}/${ARCHIVE_NAME}"

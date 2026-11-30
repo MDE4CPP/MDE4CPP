@@ -7,6 +7,7 @@ if "%~1"=="setup_colors" goto :setup_colors
 if "%~1"=="print_header" goto :print_header
 if "%~1"=="download_file" goto :download_file
 if "%~1"=="decide_reinstall_action" goto :decide_reinstall_action
+if "%~1"=="ask_path_with_default" goto :ask_path_with_default
 if "%~1"=="" goto :auto_load
 exit /b 0
 
@@ -125,4 +126,23 @@ if /I "!USER_INPUT!"=="y" (
 
 :decide_done
 endlocal & set "%~5=%ACTION%"
+exit /b 0
+
+:ask_path_with_default
+setlocal EnableExtensions EnableDelayedExpansion
+set "TAG=%~2"
+set "PROMPT_TEXT=%~3"
+set "DEFAULT_VALUE=%~4"
+set "ANSWER="
+
+if /I "%FORCE_REINSTALL%"=="true" (
+    set "ANSWER=!DEFAULT_VALUE!"
+    goto ask_path_done
+)
+
+set /P ANSWER=[!TAG!] !PROMPT_TEXT! [!DEFAULT_VALUE!]: 
+if not defined ANSWER set "ANSWER=!DEFAULT_VALUE!"
+
+:ask_path_done
+endlocal & set "%~5=%ANSWER%"
 exit /b 0

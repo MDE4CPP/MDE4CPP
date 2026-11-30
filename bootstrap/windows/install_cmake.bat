@@ -1,14 +1,10 @@
 @echo off
 setlocal EnableExtensions EnableDelayedExpansion
 
-REM When running elevated from a temp copy, skip config reading (variables are
-REM already set by the wrapper) and jump directly to the install steps.
-if /I "%~1"=="--elevated" goto :doInstall
-
 call "%~dp0common.bat"
 if errorlevel 1 exit /b 1
 
-if not defined FORCE_REINSTALL set "FORCE_REINSTALL=false"
+if not defined MDE4CPP_HOME set "MDE4CPP_HOME=%CD%"
 
 call "%~dp0common.bat" print_header "installCMake" "Running CMake installation..."
 
@@ -27,14 +23,23 @@ if "!MDE4CPP_CMAKE_BUILD_VERSION!"=="" (
     exit /b 1
 )
 
-REM Resolve versions and download paths.
+REM Resolve version and install directory.
 set "CMAKE_FULL_VERSION=%MDE4CPP_CMAKE_VERSION%.%MDE4CPP_CMAKE_BUILD_VERSION%"
+if not defined CMAKE_HOME set "CMAKE_HOME=%MDE4CPP_HOME%\..\tools\cmake"
+call "%~dp0common.bat" ask_path_with_default "install_cmake" "CMake installation directory" "%CMAKE_HOME%" CMAKE_HOME
+if not defined CMAKE_HOME (
+    echo %C_PURPLE%[install_cmake]%C_ERROR% ERROR: Installation directory is required.%C_RESET%
+    exit /b 1
+)
 
-REM Skip when the requested CMake version is already installed.
+REM Skip when requested CMake is already installed at selected location.
 set "INSTALLED_VERSION="
-for /f "tokens=3" %%V in ('cmake --version 2^>nul ^| findstr /b "cmake version"') do set "INSTALLED_VERSION=%%V"
-if not "%INSTALLED_VERSION%"=="" (
-    if "%INSTALLED_VERSION%"=="%CMAKE_FULL_VERSION%" (
+if exist "%CMAKE_HOME%\bin\cmake.exe" (
+    for /f "tokens=3" %%V in ('"%CMAKE_HOME%\bin\cmake.exe" --version 2^>nul ^| findstr /b "cmake version"') do set "INSTALLED_VERSION=%%V"
+)
+
+if defined INSTALLED_VERSION (
+    if /I "%INSTALLED_VERSION%"=="%CMAKE_FULL_VERSION%" (
         echo %C_PURPLE%[install_cmake]%C_SUCCESS% CMake %CMAKE_FULL_VERSION% is already installed. Skipping.%C_RESET%
         exit /b 0
     ) else (
@@ -44,70 +49,14 @@ if not "%INSTALLED_VERSION%"=="" (
         if /I "!REINSTALL_ACTION!"=="skip" exit /b 0
     )
 ) else (
-    echo %C_PURPLE%[install_cmake]%C_INFO% CMake is not installed. Installing %CMAKE_FULL_VERSION%.%C_RESET%
+    echo %C_PURPLE%[install_cmake]%C_INFO% CMake not found at %CMAKE_HOME%. Installing %CMAKE_FULL_VERSION%.%C_RESET%
 )
 
-REM Ensure the script runs with administrator rights only if installation is required.
-REM Elevated processes cannot access mapped network drives (e.g. Z:), so we copy
-REM this script to %TEMP% (local C: drive) and run the copy elevated.
-net session >nul 2>&1
-if errorlevel 1 (
-    echo %C_PURPLE%[install_cmake]%C_INFO% Administrator rights are required. Requesting elevation...%C_RESET%
-    set "COMMON_BAT=%~dp0common.bat"
-    set "LOCAL_COPY=%TEMP%\mde4cpp-installCMake.bat"
-    set "ELEVATE_BAT=%TEMP%\mde4cpp-elevate-cmake.bat"
-    copy "%~f0" "!LOCAL_COPY!" >nul
-    (
-        echo @echo off
-        echo set "MDE4CPP_CMAKE_VERSION=!MDE4CPP_CMAKE_VERSION!"
-        echo set "MDE4CPP_CMAKE_BUILD_VERSION=!MDE4CPP_CMAKE_BUILD_VERSION!"
-        echo set "CMAKE_FULL_VERSION=!CMAKE_FULL_VERSION!"
-        echo set "MDE4CPP_COMMON_BAT=!COMMON_BAT!"
-        echo call "!LOCAL_COPY!" --elevated
-    ) > "!ELEVATE_BAT!"
+set "TMP_DIR=%MDE4CPP_HOME%\..\install_tmp\cmake"
+set "ARCHIVE_PATH=%TMP_DIR%\cmake.zip"
+set "DOWNLOAD_URL=https://github.com/Kitware/CMake/releases/download/v%CMAKE_FULL_VERSION%/cmake-%CMAKE_FULL_VERSION%-windows-x86_64.zip"
 
-    powershell -NoProfile -ExecutionPolicy Bypass -Command "Start-Process '!ELEVATE_BAT!' -Wait -Verb RunAs"
-    set "ELEV_ERR=!errorlevel!"
-    del "!ELEVATE_BAT!" >nul 2>&1
-    del "!LOCAL_COPY!" >nul 2>&1
-
-    if not "!ELEV_ERR!"=="0" (
-        echo %C_PURPLE%[install_cmake]%C_ERROR% ERROR: Elevation was cancelled or failed.%C_RESET%
-        exit /b 1
-    )
-
-    REM Verify CMake installation by re-checking PATH from registry
-    set "VERIFY_CMAKE="
-    for /f "tokens=2*" %%A in ('reg query "HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Environment" /v Path 2^>nul ^| findstr /I "Path"') do set "SYS_PATH=%%B"
-    set "PATH=!SYS_PATH!;%PATH%"
-    for /f "tokens=3" %%V in ('cmake --version 2^>nul ^| findstr /b "cmake version"') do set "VERIFY_CMAKE=%%V"
-    if defined VERIFY_CMAKE (
-        echo %C_PURPLE%[install_cmake]%C_SUCCESS% Verified: CMake !VERIFY_CMAKE! installed.%C_RESET%
-        exit /b 0
-    ) else (
-        echo %C_PURPLE%[install_cmake]%C_INFO% WARNING: Could not verify CMake after elevation. It may require a new shell.%C_RESET%
-        exit /b 0
-    )
-)
-
-:doInstall
-REM Prepare workspace and download the MSI installer.
-REM When reaching here via --elevated, CMAKE_FULL_VERSION and related variables
-REM are already set by the wrapper script.
-if defined MDE4CPP_COMMON_BAT (
-    set "COMMON_BAT=%MDE4CPP_COMMON_BAT%"
-) else (
-    set "COMMON_BAT=%~dp0common.bat"
-)
-if not exist "%COMMON_BAT%" (
-    echo %C_PURPLE%[install_cmake]%C_ERROR% ERROR: common.bat not found at %COMMON_BAT%%C_RESET%
-    exit /b 1
-)
-set "TMP_DIR=%TEMP%\mde4cpp-cmake-%RANDOM%%RANDOM%"
-set "INSTALLER_PATH=%TMP_DIR%\cmake.msi"
-set "DOWNLOAD_URL=https://github.com/Kitware/CMake/releases/download/v%CMAKE_FULL_VERSION%/cmake-%CMAKE_FULL_VERSION%-windows-x86_64.msi"
-
-echo %C_PURPLE%[install_cmake]%C_INFO% Install mode=system application%C_RESET%
+echo %C_PURPLE%[install_cmake]%C_INFO% Install mode=portable%C_RESET%
 echo %C_PURPLE%[install_cmake]%C_INFO% Using CMake version=%CMAKE_FULL_VERSION%%C_RESET%
 echo %C_PURPLE%[install_cmake]%C_INFO% Downloading %DOWNLOAD_URL%%C_RESET%
 
@@ -118,32 +67,45 @@ if errorlevel 1 (
     exit /b 1
 )
 
-call "%COMMON_BAT%" download_file "%DOWNLOAD_URL%" "%INSTALLER_PATH%"
+call "%~dp0common.bat" download_file "%DOWNLOAD_URL%" "%ARCHIVE_PATH%"
 if errorlevel 1 (
     rmdir /s /q "%TMP_DIR%"
     exit /b 1
 )
 
-REM Install CMake system-wide.
-msiexec /i "%INSTALLER_PATH%" /qn ADD_CMAKE_TO_PATH=System
+mkdir "%TMP_DIR%\extracted" >nul 2>&1
+tar -xf "%ARCHIVE_PATH%" -C "%TMP_DIR%\extracted"
 if errorlevel 1 (
-    echo %C_PURPLE%[install_cmake]%C_ERROR% ERROR: MSI installation failed. Try running as Administrator.%C_RESET%
+    echo %C_PURPLE%[install_cmake]%C_ERROR% ERROR: Extraction failed ^(tar^).%C_RESET%
+    rmdir /s /q "%TMP_DIR%"
+    exit /b 1
+)
+
+if exist "%CMAKE_HOME%" rmdir /s /q "%CMAKE_HOME%"
+mkdir "%CMAKE_HOME%" >nul 2>&1
+if errorlevel 1 (
+    echo %C_PURPLE%[install_cmake]%C_ERROR% ERROR: Failed to create install directory %CMAKE_HOME%.%C_RESET%
+    rmdir /s /q "%TMP_DIR%"
+    exit /b 1
+)
+
+set "EXTRACTED_CMAKE_DIR=%TMP_DIR%\extracted\cmake-%CMAKE_FULL_VERSION%-windows-x86_64"
+if not exist "!EXTRACTED_CMAKE_DIR!" (
+    echo %C_PURPLE%[install_cmake]%C_ERROR% ERROR: Extracted CMake folder not found.%C_RESET%
+    rmdir /s /q "%TMP_DIR%"
+    exit /b 1
+)
+
+robocopy "!EXTRACTED_CMAKE_DIR!" "%CMAKE_HOME%" /E >nul
+if not exist "%CMAKE_HOME%\bin\cmake.exe" (
+    echo %C_PURPLE%[install_cmake]%C_ERROR% ERROR: cmake.exe not found after installation.%C_RESET%
     rmdir /s /q "%TMP_DIR%"
     exit /b 1
 )
 
 REM Cleanup and report installed binary location.
 rmdir /s /q "%TMP_DIR%"
-echo %C_PURPLE%[install_cmake]%C_INFO% Installed system CMake %CMAKE_FULL_VERSION%%C_RESET%
-where cmake >nul 2>&1
-if errorlevel 1 (
-    echo %C_PURPLE%[install_cmake]%C_INFO% WARNING: cmake is not on PATH yet. Open a new shell.%C_RESET%
-) else (
-    for /f "delims=" %%P in ('where cmake') do (
-        echo %C_PURPLE%[install_cmake]%C_INFO% Binary: %%P%C_RESET%
-        goto :done
-    )
-)
-:done
+echo %C_PURPLE%[install_cmake]%C_INFO% Installed portable CMake %CMAKE_FULL_VERSION% at %CMAKE_HOME%%C_RESET%
+echo %C_PURPLE%[install_cmake]%C_INFO% Binary: %CMAKE_HOME%\bin\cmake.exe%C_RESET%
 
 endlocal & exit /b 0

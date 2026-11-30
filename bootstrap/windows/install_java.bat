@@ -4,7 +4,7 @@ setlocal EnableExtensions EnableDelayedExpansion
 call "%~dp0common.bat"
 if errorlevel 1 exit /b 1
 
-if not defined FORCE_REINSTALL set "FORCE_REINSTALL=false"
+if not defined MDE4CPP_HOME set "MDE4CPP_HOME=%CD%"
 
 call "%~dp0common.bat" print_header "installJava" "Running Java installation..."
 
@@ -72,85 +72,64 @@ if defined INSTALLED_MAJOR (
     echo %C_PURPLE%[install_java]%C_INFO% Java !MDE4CPP_JAVA_VERSION! not detected. Installing.%C_RESET%
 )
 
-REM Install with elevation.
-REM Elevated processes cannot access mapped network drives (e.g. Z:), so we write
-REM the install commands to a temp script on the local drive instead of calling back
-REM to this script via %~f0.
-set "ECLIPSE_TEMURIN_URL=https://api.adoptium.net/v3/binary/latest/!MDE4CPP_JAVA_VERSION!/ga/windows/x64/jdk/hotspot/normal/eclipse"
-set "JAVA_TARGET_BASE=%ProgramFiles%\Eclipse Adoptium"
+REM Resolve Java install directory from setenv.bat or checkout-local default.
+if not defined JAVA_HOME set "JAVA_HOME=%MDE4CPP_HOME%\..\tools\java\jdk-%MDE4CPP_JAVA_VERSION%"
+call "%~dp0common.bat" ask_path_with_default "install_java" "Java installation directory" "%JAVA_HOME%" JAVA_HOME
 
-net session >nul 2>&1
-if errorlevel 1 (
-    echo %C_PURPLE%[install_java]%C_INFO% Administrator rights are required. Requesting elevation...%C_RESET%
-    set "ELEVATE_BAT=%TEMP%\mde4cpp-install-java.bat"
-    (
-        echo @echo off
-        echo setlocal EnableExtensions EnableDelayedExpansion
-        echo set "TMP_DIR=%%TEMP%%\mde4cpp-java-install"
-        echo set "ARCHIVE_PATH=!TMP_DIR!\openjdk.zip"
-        echo set "ECLIPSE_TEMURIN_URL=%ECLIPSE_TEMURIN_URL%"
-        echo set "JAVA_TARGET_BASE=%JAVA_TARGET_BASE%"
-        echo echo [install_java] Fetching Eclipse Temurin JDK !MDE4CPP_JAVA_VERSION! archive...
-        echo if exist "!TMP_DIR!" rmdir /s /q "!TMP_DIR!"
-        echo mkdir "!TMP_DIR!" ^>nul 2^>^&1
-        echo curl.exe -fL --output "!ARCHIVE_PATH!" "!ECLIPSE_TEMURIN_URL!"
-        echo if errorlevel 1 ^(
-        echo ^    echo [install_java] ERROR: Java download failed.
-        echo ^    exit /b 1
-        echo ^)
-        echo if not exist "!JAVA_TARGET_BASE!" mkdir "!JAVA_TARGET_BASE!" ^>nul 2^>^&1
-        echo powershell -NoProfile -ExecutionPolicy Bypass -Command "Expand-Archive -Path '!ARCHIVE_PATH!' -DestinationPath '!JAVA_TARGET_BASE!' -Force"
-        echo if errorlevel 1 ^(
-        echo ^    echo [install_java] ERROR: Java archive extraction failed.
-        echo ^    exit /b 1
-        echo ^)
-        echo rmdir /s /q "!TMP_DIR!" ^>nul 2^>^&1
-        echo echo [install_java] Installation completed.
-        echo endlocal
-    ) > "!ELEVATE_BAT!"
-
-    powershell -NoProfile -ExecutionPolicy Bypass -Command "Start-Process '!ELEVATE_BAT!' -Wait -Verb RunAs"
-    set "ELEV_ERR=!errorlevel!"
-    del "!ELEVATE_BAT!" >nul 2>&1
-
-    if not "!ELEV_ERR!"=="0" (
-        echo %C_PURPLE%[install_java]%C_ERROR% ERROR: Elevation was cancelled or failed.%C_RESET%
-        exit /b 1
-    )
-    goto :verify
+if not defined JAVA_HOME (
+    echo %C_PURPLE%[install_java]%C_ERROR% ERROR: Installation directory is required.%C_RESET%
+    exit /b 1
 )
 
-REM Already running elevated — install directly from Eclipse Temurin archive
-set "TMP_DIR=%TEMP%\mde4cpp-java-install"
+REM Install from Eclipse Temurin archive into selected directory.
+set "ECLIPSE_TEMURIN_URL=https://api.adoptium.net/v3/binary/latest/!MDE4CPP_JAVA_VERSION!/ga/windows/x64/jdk/hotspot/normal/eclipse"
+for %%I in ("%JAVA_HOME%\..") do set "JAVA_TARGET_BASE=%%~fI"
+set "TMP_DIR=%MDE4CPP_HOME%\..\install_tmp\java"
 set "ARCHIVE_PATH=%TMP_DIR%\openjdk.zip"
+set "EXTRACT_DIR=%TMP_DIR%\extracted"
+set "EXTRACTED_JDK_DIR="
+
 echo [install_java] Fetching Eclipse Temurin JDK !MDE4CPP_JAVA_VERSION! archive...
 if exist "%TMP_DIR%" rmdir /s /q "%TMP_DIR%"
 mkdir "%TMP_DIR%" >nul 2>&1
+mkdir "%EXTRACT_DIR%" >nul 2>&1
 curl.exe -fL --output "%ARCHIVE_PATH%" "%ECLIPSE_TEMURIN_URL%"
 if errorlevel 1 (
     echo %C_PURPLE%[install_java]%C_ERROR% ERROR: Java download failed.%C_RESET%
     exit /b 1
 )
-if not exist "%JAVA_TARGET_BASE%" mkdir "%JAVA_TARGET_BASE%" >nul 2>&1
-powershell -NoProfile -ExecutionPolicy Bypass -Command "Expand-Archive -Path '%ARCHIVE_PATH%' -DestinationPath '%JAVA_TARGET_BASE%' -Force"
+powershell -NoProfile -ExecutionPolicy Bypass -Command "Expand-Archive -Path '%ARCHIVE_PATH%' -DestinationPath '%EXTRACT_DIR%' -Force"
 if errorlevel 1 (
     echo %C_PURPLE%[install_java]%C_ERROR% ERROR: Java archive extraction failed.%C_RESET%
     rmdir /s /q "%TMP_DIR%" >nul 2>&1
     exit /b 1
 )
+
+for /d %%I in ("%EXTRACT_DIR%\jdk*") do (
+    if not defined EXTRACTED_JDK_DIR set "EXTRACTED_JDK_DIR=%%~fI"
+)
+
+if not defined EXTRACTED_JDK_DIR (
+    echo %C_PURPLE%[install_java]%C_ERROR% ERROR: Extracted JDK directory not found.%C_RESET%
+    rmdir /s /q "%TMP_DIR%" >nul 2>&1
+    exit /b 1
+)
+
+if not exist "%JAVA_TARGET_BASE%" mkdir "%JAVA_TARGET_BASE%" >nul 2>&1
+if exist "%JAVA_HOME%" rmdir /s /q "%JAVA_HOME%"
+robocopy "%EXTRACTED_JDK_DIR%" "%JAVA_HOME%" /E >nul
+if not exist "%JAVA_HOME%\bin\java.exe" (
+    echo %C_PURPLE%[install_java]%C_ERROR% ERROR: java.exe not found after installation.%C_RESET%
+    rmdir /s /q "%TMP_DIR%" >nul 2>&1
+    exit /b 1
+)
+
 rmdir /s /q "%TMP_DIR%" >nul 2>&1
 
 :verify
 REM Verify installation succeeded.
 set "VERIFY_JAVA="
-for /f "tokens=2*" %%A in ('reg query "HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Environment" /v JAVA_HOME 2^>nul ^| findstr /I "JAVA_HOME"') do (
-    if exist "%%B\bin\java.exe" set "VERIFY_JAVA=%%B"
-)
-if not defined VERIFY_JAVA (
-    for /d %%I in ("%ProgramFiles%\Eclipse Adoptium\jdk-!MDE4CPP_JAVA_VERSION!*") do (
-        if exist "%%~fI\bin\java.exe" set "VERIFY_JAVA=%%~fI"
-    )
-)
+if exist "%JAVA_HOME%\bin\java.exe" set "VERIFY_JAVA=%JAVA_HOME%"
 if defined VERIFY_JAVA (
     echo %C_PURPLE%[install_java]%C_SUCCESS% Verified: Java installed at !VERIFY_JAVA!%C_RESET%
     "!VERIFY_JAVA!\bin\java.exe" -version 2>&1
@@ -158,16 +137,5 @@ if defined VERIFY_JAVA (
 )
 
 echo %C_PURPLE%[install_java]%C_ERROR% ERROR: Java installation could not be verified.%C_RESET%
-echo [install_java] --- Diagnostics ---
-echo %C_PURPLE%[install_java]%C_INFO% ProgramFiles=%ProgramFiles%%C_RESET%
-if exist "%ProgramFiles%\Eclipse Adoptium" (
-    echo %C_PURPLE%[install_java]%C_INFO% Contents of "%ProgramFiles%\Eclipse Adoptium":%C_RESET%
-    dir /b /ad "%ProgramFiles%\Eclipse Adoptium" 2>nul | findstr /I "jdk"
-    if errorlevel 1 echo [install_java]   ^(no jdk directories^)
-) else (
-    echo %C_PURPLE%[install_java]%C_INFO% "%ProgramFiles%\Eclipse Adoptium" does not exist%C_RESET%
-)
-reg query "HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Environment" /v JAVA_HOME 2>nul
-if errorlevel 1 echo [install_java]   JAVA_HOME not in system registry
-echo [install_java] --- End diagnostics ---
+echo [install_java] Checked path: %JAVA_HOME%
 exit /b 1

@@ -2,17 +2,15 @@
 
 set -e
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-source "$SCRIPT_DIR/common.sh"
-
-REPO_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
+MDE4CPP_HOME="${MDE4CPP_HOME:-$PWD}"
+source "$MDE4CPP_HOME/bootstrap/unix/common.sh"
 
 print_header "run_gradle_install" "Running Gradle install to download third-party dependencies..."
 
-source "$REPO_ROOT/setenv.sh"
-cd "$REPO_ROOT"
+source "$MDE4CPP_HOME/setenv.sh"
+cd "$MDE4CPP_HOME"
 
-GRADLE_WRAPPER="$REPO_ROOT/application/tools/gradlew"
+GRADLE_WRAPPER="$MDE4CPP_HOME/application/tools/gradlew"
 if [[ -f "$GRADLE_WRAPPER" ]]; then
     set +e
     "$GRADLE_WRAPPER" install --no-daemon

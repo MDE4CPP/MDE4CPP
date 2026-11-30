@@ -1,20 +1,16 @@
 @echo off
 setlocal EnableExtensions EnableDelayedExpansion
 
-set "SCRIPT_DIR=%~dp0"
-for %%I in ("%SCRIPT_DIR%\..\..") do set "REPO_ROOT=%%~fI"
-
-if not defined PROJECT_DIR set "PROJECT_DIR=%REPO_ROOT%"
-if not defined SETENV_FILE set "SETENV_FILE=%REPO_ROOT%\setenv.bat"
+if not defined MDE4CPP_HOME set "MDE4CPP_HOME=%CD%"
 
 call "%~dp0common.bat"
 
 call "%~dp0common.bat" print_header "run_gradle_install" "Running Gradle install to download third-party dependencies..."
 
-call "%SETENV_FILE%"
+call "%MDE4CPP_HOME%\setenv.bat"
 
-cd /D "%PROJECT_DIR%"
-set "GRADLE_WRAPPER=%PROJECT_DIR%\application\tools\gradlew.bat"
+cd /D "%MDE4CPP_HOME%"
+set "GRADLE_WRAPPER=%MDE4CPP_HOME%\application\tools\gradlew.bat"
 if exist "%GRADLE_WRAPPER%" (
     call "%GRADLE_WRAPPER%" install --no-daemon
     if errorlevel 1 (

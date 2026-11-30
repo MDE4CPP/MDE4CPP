@@ -1,25 +1,25 @@
 @echo off
 setlocal EnableExtensions EnableDelayedExpansion
 
-set "SCRIPT_DIR=%~dp0"
 call "%~dp0common.bat"
 
-for %%I in ("%SCRIPT_DIR%\..\..") do set "REPO_ROOT=%%~fI"
+set "MDE4CPP_HOME=%CD%"
 
 call "%~dp0common.bat" print_header "generate_setenv" "Running Setenv Generator..."
 
-if not defined PROJECT_DIR set "PROJECT_DIR=%REPO_ROOT%"
-if not defined SETENV_FILE set "SETENV_FILE=%REPO_ROOT%\setenv.bat"
-
-set "HAS_CUSTOM_ECLIPSE=0"
-if not "!MDE4CPP_ECLIPSE_LOCATION!"=="" (
-    set "ECLIPSE_DIR=!MDE4CPP_ECLIPSE_LOCATION!"
-    set "HAS_CUSTOM_ECLIPSE=1"
-) else if not defined ECLIPSE_DIR (
-    set "ECLIPSE_DIR=%REPO_ROOT%\..\eclipse"
+if not defined ECLIPSE_DIR (
+    if defined MDE4CPP_ECLIPSE_HOME (
+        set "ECLIPSE_DIR=!MDE4CPP_ECLIPSE_HOME!"
+    ) else (
+        set "ECLIPSE_DIR=%MDE4CPP_HOME%\..\eclipse"
+    )
 )
 
-echo %C_PURPLE%[generate_setenv]%C_WARN% Generating %SETENV_FILE%...%C_RESET%
+if not defined JAVA_HOME set "JAVA_HOME=%MDE4CPP_HOME%\..\tools\java\jdk-%MDE4CPP_JAVA_VERSION%"
+if not defined COMPILER_HOME set "COMPILER_HOME=%MDE4CPP_HOME%\..\tools\mingw"
+if not defined CMAKE_HOME set "CMAKE_HOME=%MDE4CPP_HOME%\..\tools\cmake"
+
+echo %C_PURPLE%[generate_setenv]%C_WARN% Generating %MDE4CPP_HOME%\setenv.bat...%C_RESET%
 
 (
     echo @echo off
@@ -30,21 +30,15 @@ echo %C_PURPLE%[generate_setenv]%C_WARN% Generating %SETENV_FILE%...%C_RESET%
     echo.
     echo REM Set MDE4CPP project directory dynamically from current folder
     echo set "MDE4CPP_HOME=%%CD%%"
-    if "!HAS_CUSTOM_ECLIPSE!"=="1" (
-        echo set "MDE4CPP_ECLIPSE_HOME=!ECLIPSE_DIR!"
-    ) else (
-        echo set "MDE4CPP_ECLIPSE_HOME=%%MDE4CPP_HOME%%\..\eclipse"
-    )
+    echo set "MDE4CPP_ECLIPSE_HOME=!ECLIPSE_DIR!"
     echo.
     echo REM Dynamically discovered JAVA_HOME
     echo set "JAVA_HOME=%JAVA_HOME%"
     echo.
     echo REM Set compiler home directory
-    if not defined COMPILER_HOME set "COMPILER_HOME=C:\tools\MinGW"
     echo set "COMPILER_HOME=!COMPILER_HOME!"
     echo.
     echo REM Set CMake home directory
-    if not defined CMAKE_HOME set "CMAKE_HOME=C:\Program Files\CMake"
     echo set "CMAKE_HOME=!CMAKE_HOME!"
     echo.
     echo REM Update PATH variable locally
@@ -70,7 +64,7 @@ echo %C_PURPLE%[generate_setenv]%C_WARN% Generating %SETENV_FILE%...%C_RESET%
     echo.
     echo REM Set C++ IDE Executable for Gradle task
     echo set "CPP_IDE_EXECUTABLE=%%MDE4CPP_ECLIPSE_HOME%%"
-) > "%SETENV_FILE%"
+) > "%MDE4CPP_HOME%\setenv.bat"
 
 echo %C_PURPLE%[generate_setenv]%C_SUCCESS% setenv.bat generated successfully.%C_RESET%
 exit /b 0

@@ -1,14 +1,10 @@
 @echo off
 setlocal EnableExtensions EnableDelayedExpansion
 
-REM When running elevated from a temp copy, skip config reading (variables are
-REM already set by the wrapper) and jump directly to the install steps.
-if /I "%~1"=="--elevated" goto :doInstall
-
 call "%~dp0common.bat"
 if errorlevel 1 exit /b 1
 
-if not defined FORCE_REINSTALL set "FORCE_REINSTALL=false"
+if not defined MDE4CPP_HOME set "MDE4CPP_HOME=%CD%"
 
 call "%~dp0common.bat" print_header "install_compiler" "Running Compiler installation..."
 
@@ -28,12 +24,11 @@ if not defined DOWNLOAD_URL (
 
 echo %C_PURPLE%[install_compiler]%C_ORANGE% MDE4CPP_COMPILER_DOWNLOAD_URL=!DOWNLOAD_URL!%C_RESET%
 
-REM Resolve the install directory.
-if not defined COMPILER_HOME set "COMPILER_HOME=C:\tools\MinGW"
-set "INSTALL_DIR=%COMPILER_HOME%"
-if not defined INSTALL_DIR (
-    set /P INSTALL_DIR=[install_compiler] Enter MinGW installation directory:
-)
+REM Resolve install directory from existing setenv.bat or sensible checkout-local default.
+if not defined COMPILER_HOME set "COMPILER_HOME=%MDE4CPP_HOME%\..\tools\mingw"
+call "%~dp0common.bat" ask_path_with_default "install_compiler" "MinGW installation directory" "%COMPILER_HOME%" INSTALL_DIR
+
+set "COMPILER_HOME=%INSTALL_DIR%"
 
 if not defined INSTALL_DIR (
     echo %C_PURPLE%[install_compiler]%C_ERROR% ERROR: Installation directory is required.%C_RESET%
@@ -60,18 +55,8 @@ if exist "%INSTALL_DIR%\bin\gcc.exe" (
     if /I "!REINSTALL_ACTION!"=="skip" exit /b 0
 )
 
-REM Ensure the script runs with administrator rights if installation is required.
-net session >nul 2>&1
-if errorlevel 1 (
-    echo %C_PURPLE%[install_compiler]%C_ERROR% ERROR: Administrator rights are required.%C_RESET%
-    echo %C_PURPLE%[install_compiler]%C_INFO% Please run this script in an elevated cmd.exe.%C_RESET%
-    exit /b 1
-)
-
 :doInstall
-REM Resolve download URL and prepare temporary workspace.
-REM When reaching here via --elevated, MDE4CPP_COMPILER_VERSION and INSTALL_DIR
-REM are already set by the wrapper script.
+REM Resolve download URL and prepare workspace-local temporary folder.
 if defined MDE4CPP_COMMON_BAT (
     set "COMMON_BAT=%MDE4CPP_COMMON_BAT%"
 ) else (
@@ -81,7 +66,7 @@ if not exist "%COMMON_BAT%" (
     echo %C_PURPLE%[install_compiler]%C_ERROR% ERROR: common.bat not found at %COMMON_BAT%%C_RESET%
     exit /b 1
 )
-set "TMP_DIR=%TEMP%\mde4cpp-mingw-%RANDOM%%RANDOM%"
+set "TMP_DIR=%MDE4CPP_HOME%\..\install_tmp\mingw"
 set "ARCHIVE_PATH=%TMP_DIR%\mingw.zip"
 
 if exist "%TMP_DIR%" rmdir /s /q "%TMP_DIR%"
