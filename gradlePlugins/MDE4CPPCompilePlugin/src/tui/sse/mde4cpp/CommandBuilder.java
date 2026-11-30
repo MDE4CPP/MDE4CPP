@@ -79,10 +79,13 @@ class CommandBuilder
 	{
 		List<String> commandList = CommandBuilder.initialCommandList();
 		String cmakeCmd = "cmake -G \"" + getCMakeGenerator() + "\" -DCMAKE_BUILD_TYPE=" + buildMode.getName();
-		
-		// Add cross-compilation flag if cross-compiling to Windows on Linux
-		if (!isWindowsSystem() && GradlePropertyAnalyser.isCrossCompileWindowsRequested(project))
+		if (isWindowsSystem())
 		{
+			cmakeCmd += " -DCMAKE_OBJECT_PATH_MAX=128";
+		}
+		else if (GradlePropertyAnalyser.isCrossCompileWindowsRequested(project))
+		{
+			// Add cross-compilation flag if cross-compiling to Windows on Linux
 			cmakeCmd += " -DCMAKE_SYSTEM_NAME=Windows";
 		}
 		
