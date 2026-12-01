@@ -98,7 +98,7 @@ if errorlevel 1 (
     echo %C_PURPLE%[install_java]%C_ERROR% ERROR: Java download failed.%C_RESET%
     exit /b 1
 )
-powershell -NoProfile -ExecutionPolicy Bypass -Command "Expand-Archive -Path '%ARCHIVE_PATH%' -DestinationPath '%EXTRACT_DIR%' -Force"
+tar -xf "%ARCHIVE_PATH%" -C "%EXTRACT_DIR%" --strip-components=1
 if errorlevel 1 (
     echo %C_PURPLE%[install_java]%C_ERROR% ERROR: Java archive extraction failed.%C_RESET%
     rmdir /s /q "%TMP_DIR%" >nul 2>&1

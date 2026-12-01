@@ -69,26 +69,11 @@ echo %C_PURPLE%[install_eclipse]%C_SUCCESS% Download finished, extracting archiv
 
 if exist "!TARGET_DIR!" rmdir /s /q "!TARGET_DIR!"
 
-where tar >nul 2>&1
-if not errorlevel 1 (
-    tar -xzf "!ARCHIVE_PATH!" -C "%MDE4CPP_HOME%\.."
-    if errorlevel 1 (
-        powershell -NoProfile -ExecutionPolicy Bypass -Command ^
-            "Expand-Archive -Path '!ARCHIVE_PATH!' -DestinationPath '%MDE4CPP_HOME%\..' -Force"
-        if errorlevel 1 (
-            echo %C_PURPLE%[install_eclipse]%C_ERROR% ERROR: Extraction failed.%C_RESET%
-            rmdir /s /q "%TMP_DIR%"
-            exit /b 1
-        )
-    )
-) else (
-    powershell -NoProfile -ExecutionPolicy Bypass -Command ^
-        "Expand-Archive -Path '%ARCHIVE_PATH%' -DestinationPath '%MDE4CPP_HOME%\..' -Force"
-    if errorlevel 1 (
-        echo %C_PURPLE%[install_eclipse]%C_ERROR% ERROR: Extraction failed.%C_RESET%
-        rmdir /s /q "%TMP_DIR%"
-        exit /b 1
-    )
+tar.exe -xf "!ARCHIVE_PATH!" -C "%MDE4CPP_HOME%\.."
+if errorlevel 1 (
+    echo %C_PURPLE%[install_eclipse]%C_ERROR% ERROR: Eclipse archive extraction failed.%C_RESET%
+    rmdir /s /q "%TMP_DIR%"
+    exit /b 1
 )
 
 rmdir /s /q "%TMP_DIR%"

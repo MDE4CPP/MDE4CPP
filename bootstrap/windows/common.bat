@@ -70,21 +70,15 @@ set "URL=%~2"
 set "DEST=%~3"
 if exist "%DEST%" del /q "%DEST%" >nul 2>&1
 
-where certutil >nul 2>&1
-if not errorlevel 1 (
-    certutil -urlcache -split -f "%URL%" "%DEST%" >nul 2>&1
-    if not errorlevel 1 if exist "%DEST%" exit /b 0
+curl.exe -fL --retry 3 --output "%DEST%" "%URL%"
+if errorlevel 1 (
+    echo %C_ERROR%ERROR: Download failed for %URL%%C_RESET%
+    exit /b 1
 )
-
-where bitsadmin >nul 2>&1
-if not errorlevel 1 (
-    bitsadmin /transfer mde4cpp_download /download /priority normal "%URL%" "%DEST%" >nul 2>&1
-    if not errorlevel 1 if exist "%DEST%" exit /b 0
+if not exist "%DEST%" (
+    echo %C_ERROR%ERROR: Downloaded file not found: %DEST%%C_RESET%
+    exit /b 1
 )
-
-echo %C_ERROR%ERROR: Download failed for %URL%%C_RESET%
-echo %C_ERROR%ERROR: Required downloader not available ^(certutil/bitsadmin^).%C_RESET%
-exit /b 1
 exit /b 0
 
 :decide_reinstall_action
